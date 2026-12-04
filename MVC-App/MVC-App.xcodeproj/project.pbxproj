@@ -7,7 +7,6 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		A31750A330C2DDF200123665 /* Config.xcconfig in Resources */ = {isa = PBXBuildFile; fileRef = A31750A230C2DDF200123665 /* Config.xcconfig */; };
 		A35D396A30476AFE00068590 /* Nuke in Frameworks */ = {isa = PBXBuildFile; productRef = A35D396930476AFE00068590 /* Nuke */; };
 		A35D396C30476AFE00068590 /* NukeUI in Frameworks */ = {isa = PBXBuildFile; productRef = A35D396B30476AFE00068590 /* NukeUI */; };
 		A35D39CB30496E9E00068590 /* YouTubeiOSPlayerHelper in Frameworks */ = {isa = PBXBuildFile; productRef = A35D39CA30496E9E00068590 /* YouTubeiOSPlayerHelper */; };
@@ -160,7 +159,6 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A31750A330C2DDF200123665 /* Config.xcconfig in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

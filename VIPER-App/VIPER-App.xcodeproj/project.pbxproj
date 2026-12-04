@@ -7,7 +7,6 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		A31750A730C2DF1000123665 /* Config.xcconfig in Resources */ = {isa = PBXBuildFile; fileRef = A31750A630C2DF1000123665 /* Config.xcconfig */; };
 		CC0000000000000000000021 /* DomainKit in Frameworks */ = {isa = PBXBuildFile; productRef = CC0000000000000000000011 /* DomainKit */; };
 		CC0000000000000000000022 /* DataKit in Frameworks */ = {isa = PBXBuildFile; productRef = CC0000000000000000000012 /* DataKit */; };
 		CC0000000000000000000023 /* PresentationKit in Frameworks */ = {isa = PBXBuildFile; productRef = CC0000000000000000000013 /* PresentationKit */; };
@@ -152,7 +151,6 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A31750A730C2DF1000123665 /* Config.xcconfig in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
