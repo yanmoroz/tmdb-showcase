@@ -33,7 +33,13 @@ public actor SwiftDataWatchlistRepository: WatchlistRepository {
     }
 
     public func save(_ movie: Movie) async throws(AppError) {
-        try save(movie, at: .now)
+        // Saving twice replaces rather than duplicates, and moves the film to
+        // the top of the list.
+        if let stored = try stored(id: movie.id) {
+            modelContext.delete(stored)
+        }
+        modelContext.insert(SavedMovie(movie, savedAt: .now))
+        try commit()
     }
 
     public func remove(id: Movie.ID) async throws(AppError) {
@@ -42,17 +48,6 @@ public actor SwiftDataWatchlistRepository: WatchlistRepository {
         if let stored = try stored(id: id) {
             modelContext.delete(stored)
         }
-        try commit()
-    }
-
-    /// The clock is a knob for tests: `savedMovies()` orders by it.
-    func save(_ movie: Movie, at date: Date) throws(AppError) {
-        // Saving twice replaces rather than duplicates, and moves the film to
-        // the top of the list.
-        if let stored = try stored(id: movie.id) {
-            modelContext.delete(stored)
-        }
-        modelContext.insert(SavedMovie(movie, savedAt: date))
         try commit()
     }
 

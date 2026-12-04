@@ -2,16 +2,16 @@
 
 A local Swift package holding the domain and data layers. Shared by all six implementations of the app — each has its own presentation layer, everything else is taken from here unchanged.
 
-| Target                 | Purpose                                                        | Status          |
-| ---------------------- | -------------------------------------------------------------- | --------------- |
-| `DomainKit`            | Entities, `AppError`, repository and use case protocols          | ✅ Movies feature |
-| `DataKit`              | DTOs, TMDB API client, repository implementations, error mapping, SwiftData cache | ✅ Movies feature |
+| Target      | Purpose                                                                            |
+| ----------- | ---------------------------------------------------------------------------------- |
+| `DomainKit` | Entities, `AppError`, repository and use case protocols, for the Movies and Watchlist features |
+| `DataKit`   | DTOs, TMDB API client, repository implementations, error mapping, SwiftData cache and watchlist store |
 
-Swift 6 language mode, iOS 17+. `DomainKit` imports nothing but `Foundation`.
+Swift 6 language mode, iOS 17+. `DomainKit` imports nothing but `Foundation`. `Package.swift` also declares macOS 14 only so `swift build` can compile SwiftData on the host; macOS is not a product platform.
 
 ## Layer boundaries
 
-The rules all six presentation implementations rest on.
+The rules all six presentation implementations rest on. They bind every implementation; each is stated in bold and followed by its reason.
 
 **The domain knows nothing about TMDB.** Image paths are stored as relative strings (`posterPath`) and DataKit assembles the full URL behind `MovieImageURLBuilder` — the size vocabulary (`w342`, `w780`) is TMDB's wire detail and stops at that protocol, so no screen picks a CDN size. The `sort_by` strings, the trending window path and TMDB's `page > 500` limit are DataKit's too. Domain enums carry no `RawValue`.
 
@@ -106,9 +106,9 @@ Sources/DataKit/
 └── Images/         TMDBImageURLBuilder
 ```
 
-Only `TMDBConfiguration`, the six repository implementations, `MovieCache` and `TMDBImageURLBuilder` are public, and presentation names none of them: it takes `any MoviesRepository`, `any MovieImageURLBuilder` and the rest, so `import DataKit` appears in the composition root of an `-App` and nowhere else. The `@Model` types, the stores and `MoviesQueryKey` are `internal` — the cache's shape on disk is nobody else's business. DTOs, the client and the endpoints are `internal`: the six apps have no business knowing TMDB's wire format, which is the whole point of the boundary.
+Only `TMDBConfiguration`, the six repository implementations, `MovieCache` and `TMDBImageURLBuilder` are public, and presentation names none of them: it takes `any MoviesRepository`, `any MovieImageURLBuilder` and the rest, so `import DataKit` appears only where an `-App` assembles itself — `SceneDelegate`, `CompositionRoot` and `AppConfig`. The `@Model` types, the stores and `MoviesQueryKey` are `internal` — the cache's shape on disk is nobody else's business. DTOs, the client and the endpoints are `internal`: the six apps have no business knowing TMDB's wire format, which is the whole point of the boundary.
 
-The package's single `do/catch` lives in `TMDBAPIClient`, and `AppError` is born only there, through `init(httpStatusCode:body:)` and `init(transportError:)`. A 403 is told apart by its body: empty means the CDN geo-block, one carrying `status_code` means TMDB rejected the token. Otherwise someone with a broken token would be advised to switch on a VPN.
+The network's single `do/catch` lives in `TMDBAPIClient`, and a network failure becomes `AppError` only there, through `init(httpStatusCode:body:)` and `init(transportError:)`. A 403 is told apart by its body: empty means the CDN geo-block, one carrying `status_code` means TMDB rejected the token. Otherwise someone with a broken token would be advised to switch on a VPN.
 
 ## Using it
 

@@ -1,65 +1,36 @@
 # TMDB Showcase (iOS)
 
-One application implemented six times, each on a different UI architecture.
+One application implemented six times, each on a different UI architecture. The
+domain, the data layer and the API are identical every time; only presentation
+changes, so the implementations can be compared directly.
 
 ## Architectures
 
-| #   | Architecture                      | Status         |
-| --- | --------------------------------- | -------------- |
-| 1   | MVC                               | ✅ done         |
-| 2   | MVP                               | ✅ done         |
-| 3   | MVVM                              | ⏳ not started  |
-| 4   | VIPER                             | ✅ done         |
-| 5   | VIP (Clean Swift)                 | ⏳ not started  |
-| 6   | TCA (The Composable Architecture) | ⏳ not started  |
+The only place progress is tracked. Each implementation's README describes what
+is in its code, not when it got there.
 
-## The idea
+| #   | Architecture                      | Status         | Notes                                  |
+| --- | --------------------------------- | -------------- | -------------------------------------- |
+| 1   | MVC                               | ✅ done         | [MVC-App/README.md](MVC-App/README.md)     |
+| 2   | MVP                               | ✅ done         | [MVP-App/README.md](MVP-App/README.md)     |
+| 3   | MVVM                              | ⏳ not started  |                                        |
+| 4   | VIPER                             | ✅ done         | [VIPER-App/README.md](VIPER-App/README.md) |
+| 5   | VIP (Clean Swift)                 | ⏳ not started  |                                        |
+| 6   | TCA (The Composable Architecture) | ⏳ not started  |                                        |
 
-The same app, six times over — identical domain layer and identical API, a different presentation layer each time.
-
-## Demo app: Movie Catalog
-
-A movie catalogue built on the [TMDB API](https://developer.themoviedb.org/docs/getting-started).
-
-### Features
-
-**1. Movies**
-
-- Popular and trending movies with pagination
-- Search with debounce
-- Genre filter
-- Push to the details screen
-
-**2. Watchlist / Favorites**
-
-- Local storage of favourites
-- The "in watchlist" flag reflected on the Movies screen
-
-### Navigation
-
-- Tab bar: Movies / Watchlist
-- Push to Detail from both tabs
-- Modal sort and filter screen
-
-### Error handling
-
-TMDB is geo-blocked at the CDN level for RU/BY.
-
-- HTTP failures are classified into the single domain error `AppError` — a 401 carries a structured TMDB body, the CDN block answers 403 with none
-- `.regionRestricted` reaches the reader as the screen's failure state, with no Retry: without a VPN a retry returns the same 403. It becomes a toast only when there is already loaded content a failure must not replace
-- Users in the affected regions need a VPN
+"Done" means all four screens: the movies grid, the filter sheet, the details
+screen and the Watchlist tab.
 
 ## Repository layout
 
 ```
-TMDB-Showcase.xcworkspace
-├── SharedKit/                      (local Swift package)
+TMDB-Showcase.xcworkspace           open this, not the individual projects
+├── SharedKit/                      local Swift package — domain and data
 │   └── Sources/
 │       ├── DomainKit/              entities, use case and repository protocols, AppError
 │       └── DataKit/                DTOs, TMDB client, repository implementations, error mapping, SwiftData cache
-├── PresentationKit/                (local Swift package, iOS only)
-│   └── Sources/                    the cell, the grid, the toast, the formatting and the view state the UIKit apps share
-├── MVC-App/
+├── PresentationKit/                local Swift package, iOS only — UIKit views and view state the apps share
+├── MVC-App/                        one Xcode project per architecture
 ├── MVP-App/
 ├── VIPER-App/
 ├── MVVM-App/                       ┐
@@ -67,20 +38,49 @@ TMDB-Showcase.xcworkspace
 └── TCA-App/                        ┘
 ```
 
-The domain and data layers are shared by all six modules, and the five UIKit ones also share their views through `PresentationKit` — a poster cell is not an architectural choice. The presentation layer — presenter, view model, interactor, reducer or store — is unique to each architecture and lives in its own `-App` project.
+| Document | What it holds |
+| --- | --- |
+| [SharedKit/README.md](SharedKit/README.md) | The layer boundaries every implementation must respect, and what lives where in `DomainKit` and `DataKit` |
+| [PresentationKit/README.md](PresentationKit/README.md) | What the UIKit apps share, and the rule for what belongs there |
+| `<Name>-App/README.md` | How that architecture is applied: structure, contract, pitfalls |
 
-The boundaries between layers, binding on all six implementations, are written down in [SharedKit/README.md](SharedKit/README.md). Notes specific to one module live in its own README, for instance [MVC-App/README.md](MVC-App/README.md).
+## Demo app: Movie Catalog
 
-## Language
+A movie catalogue built on the [TMDB API](https://developer.themoviedb.org/docs/getting-started).
 
-Everything in this repository is in English: source, comments, README files and
-user-facing strings. The project started out mixing English code with Russian UI
-copy; that is gone, and English is now the single rule.
+- **Movies tab** — popular and trending feeds with pagination, search with debounce, a modal sheet for genre filter and sort order, push to details
+- **Watchlist tab** — films saved locally; the "in watchlist" mark is shown on every grid
+- **Details** — pushed from both tabs; shows the trailer
 
-The app is deliberately not localised. There is one language and it is hard-coded,
-so `AppError.message`, screen titles and empty-state copy are plain literals rather
-than lookups in `Localizable.strings`. Adding localisation would mean six parallel
-string catalogues for no gain on the thing this repository is actually comparing.
+## Behaviour every implementation shares
+
+These are product decisions, not architectural ones, so they hold in every app.
+Each app README covers only how its architecture achieves them.
+
+- **Search and filter do not combine.** TMDB's search endpoint accepts neither `with_genres` nor `sort_by`, and `/trending` accepts neither either; `MoviesQuery` makes the combination unrepresentable. In the UI they are disabled controls — the filter button under a search or under Trending, the source control under a search — rather than settings that silently do nothing.
+- **A filter survives a search.** `MoviesFilter` (what the user configured) and the search text (what they typed) are separate inputs and the query is derived from both, so clearing the search brings back the filtered feed, not Popular. Popular/Trending is a value on `MoviesFilter`, so a genre survives a detour through Trending the same way.
+- **The genre catalogue belongs to the filter sheet.** Nobody pays for that request unless the sheet is opened, and its loading state never layers over the movie grid.
+- **Details is seeded with the `Movie` the list already holds.** Title, artwork, year, rating and overview are on screen before `/movie/{id}` answers; only tagline, genres, runtime and the trailer wait for it. A failure sits beside the card, not over it, so a film never opened before still shows a usable card offline.
+- **Bookmarking is optimistic.** The mark flips immediately; a failed write puts it back and shows a toast, because a save that vanished silently would leave the reader believing a film is on their list.
+- **The Watchlist uses the movies grid and cell.** Every mark there is filled and tapping one un-saves, but the film stays until the next appearance: that undoes a mis-tap in place and avoids reconciling a delete against a grid being scrolled.
+- **Both list screens re-read on `viewWillAppear`.** Nothing observes the watchlist store; replacing that is one of the seams the architectures differ on.
+- **Errors.** Every failure arrives as `AppError`. A failure with nothing loaded becomes the screen's empty state; a failure over loaded content becomes a toast instead of replacing it. `.regionRestricted` has no Retry — without a VPN a retry returns the same 403.
+- **Offline.** Reads go through a SwiftData cache wired only in `SceneDelegate`; screens take use cases and cannot tell a cached answer from a live one. With a warm cache the grid simply appears. The remaining signals are a toast when scrolling reaches a page the cache never stored (it keeps page one only), and offline pull-to-refresh re-serving the same rows as if it succeeded. Both costs are deliberate — see [SharedKit/README.md](SharedKit/README.md).
+
+TMDB is geo-blocked at the CDN for RU/BY. The block answers 403 with an empty body; a rejected token answers 401, or 403 carrying TMDB's status body. Only the empty 403 becomes `.regionRestricted`, so the VPN advice reaches only the users it applies to.
+
+## Conventions every app follows
+
+Each `-App` project departs from the Xcode template the same way. The app READMEs do not repeat this.
+
+- **No storyboards, no xibs.** `Main.storyboard` and `LaunchScreen.storyboard` are removed together with `INFOPLIST_KEY_UIMainStoryboardFile` and `INFOPLIST_KEY_UILaunchStoryboardName`, and the scene manifest has no `UISceneStoryboardFile`; `SceneDelegate` builds the window and the root controller in code.
+- **No tests.** Neither the unit nor the UI test target from the template is kept: the repository demonstrates the architectures themselves, not how testable each one is.
+- **`Info.plist` is a real file** (`INFOPLIST_FILE`) alongside `GENERATE_INFOPLIST_FILE`. It holds only what build settings cannot express: `TMDBAccessToken`, the scene manifest and an empty `UILaunchScreen` dictionary. Orientations and other `INFOPLIST_KEY_*` stay in build settings.
+- **Token path: `Config.xcconfig` → `Info.plist` → `AppConfig.swift`.** `Config.xcconfig` sits in the repository root and is each project's base configuration (`../Config.xcconfig`). `AppConfig` is the only place that touches `Bundle.main`; a missing or placeholder token aborts the app at launch.
+- **`import DataKit` appears only in `SceneDelegate`, `CompositionRoot` and `AppConfig`.** `SceneDelegate` opens the stores and builds the repositories; screens take use cases.
+- **Build settings:** `IPHONEOS_DEPLOYMENT_TARGET = 17.0` on the project, `SWIFT_VERSION = 6.0`, `SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor` with `SWIFT_APPROACHABLE_CONCURRENCY`. Presentation is main-actor isolated by default; leaving that actor is written out as `nonisolated`. The packages build with their own flags.
+- **Bundle ID** `yanmoroz.tmdb.<architecture>` (`mvc`, `mvp`, `viper`), iPhone + iPad.
+- **Packages linked by the app target:** `DomainKit`, `DataKit`, `PresentationKit`, `Nuke`, `NukeUI`, `YouTubeiOSPlayerHelper`. `SharedKit` and `PresentationKit` are attached to the workspace, so a project opened on its own will not resolve them.
 
 ## Stack
 
@@ -88,30 +88,23 @@ string catalogues for no gain on the thing this repository is actually comparing
 - SPM
 - TMDB REST API
 - [Nuke](https://github.com/kean/Nuke) for loading and caching posters — through `PresentationKit`'s cell on the grids, and directly in each details screen
-- [youtube-ios-player-helper](https://github.com/youtube/youtube-ios-player-helper) for the trailer on the details screen — TMDB returns a YouTube id, not a playable URL
+- [youtube-ios-player-helper](https://github.com/youtube/youtube-ios-player-helper) for the trailer — TMDB returns a YouTube id, not a playable URL
 - Those two are the only third-party dependencies, and both stop at presentation: the domain and data layers import nothing but `Foundation`
 - CI: GitLab CI / Fastlane (planned)
 
-## Current status
+## Language
 
-`DomainKit` and `DataKit` are done for both features: entities, `AppError`, the protocols and their TMDB implementations, error classification, the image URL builder, a SwiftData cache for pages and details, and a second store for the watchlist.
+Everything in this repository is in English: source, comments, README files and
+user-facing strings.
 
-`MVC-App` has all four screens: a poster grid with pagination, error handling and pull-to-refresh, popular and trending feeds, search with debounce, a modal screen for the genre filter and sort order, and a details screen with its trailer. It reads through a SwiftData cache, so a warm launch shows films before the network answers and keeps working without one. The Watchlist tab is in too, on its own store.
-
-`MVP-App` now does the same four screens over the same `SharedKit`, so the two can be
-compared directly. Each screen is a presenter owning the state and a passive view
-obeying a protocol of commands, and the views themselves are shared through
-`PresentationKit` — a poster cell is not an architectural choice.
-
-`VIPER-App` does the same four screens once more, with each presenter split three ways:
-an interactor that owns the use cases and the request in flight, a presenter that owns
-what is shown, and a router that builds and presents whatever a screen opens. The price
-is that the loading flag no longer carries its `Task`, and every module has up to three
-`weak` back-references that fail silently if forgotten. Next: the remaining three
-architectures.
+The app is deliberately not localised. There is one language and it is hard-coded,
+so `AppError.message`, screen titles and empty-state copy are plain literals rather
+than lookups in `Localizable.strings`. Adding localisation would mean six parallel
+string catalogues for no gain on the thing this repository is actually comparing.
 
 ## Setting up
 
 1. Sign up at [themoviedb.org](https://www.themoviedb.org/signup) and take the **API Read Access Token** (v4, a long JWT) from Settings → API. The short v3 API key will not do — requests go out with an `Authorization: Bearer` header
 2. Copy `Config.xcconfig.example` to `Config.xcconfig` **in the repository root** and paste the token. The file is gitignored
 3. From RU/BY, switch on a VPN to reach the API
+4. Open `TMDB-Showcase.xcworkspace`, pick a scheme named after the app (`MVC-App`, `MVP-App`, `VIPER-App`) and an iOS 17+ simulator

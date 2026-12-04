@@ -55,13 +55,12 @@ final class MoviesPresenter {
     init(
         interactor: any MoviesInteractorInput,
         router: any MoviesRouterInput,
-        imageURLBuilder: any MovieImageURLBuilder,
-        searchDebounce: Duration = .milliseconds(300)
+        imageURLBuilder: any MovieImageURLBuilder
     ) {
         self.interactor = interactor
         self.router = router
         self.imageURLBuilder = imageURLBuilder
-        self.searchDebouncer = Debouncer(interval: searchDebounce)
+        self.searchDebouncer = Debouncer(interval: .milliseconds(300))
     }
 
     // MARK: - Watchlist

@@ -57,15 +57,14 @@ final class MoviesPresenter {
         fetchWatchlistIDs: any FetchWatchlistIDsUseCase,
         addToWatchlist: any AddToWatchlistUseCase,
         removeFromWatchlist: any RemoveFromWatchlistUseCase,
-        imageURLBuilder: any MovieImageURLBuilder,
-        searchDebounce: Duration = .milliseconds(300)
+        imageURLBuilder: any MovieImageURLBuilder
     ) {
         self.fetchMovies = fetchMovies
         self.fetchWatchlistIDs = fetchWatchlistIDs
         self.addToWatchlist = addToWatchlist
         self.removeFromWatchlist = removeFromWatchlist
         self.imageURLBuilder = imageURLBuilder
-        self.searchDebouncer = Debouncer(interval: searchDebounce)
+        self.searchDebouncer = Debouncer(interval: .milliseconds(300))
     }
 
     deinit {

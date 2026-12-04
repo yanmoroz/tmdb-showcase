@@ -62,8 +62,7 @@ final class MoviesViewController: UIViewController {
         fetchWatchlistIDs: any FetchWatchlistIDsUseCase,
         addToWatchlist: any AddToWatchlistUseCase,
         removeFromWatchlist: any RemoveFromWatchlistUseCase,
-        imageURLBuilder: any MovieImageURLBuilder,
-        searchDebounce: Duration = .milliseconds(300)
+        imageURLBuilder: any MovieImageURLBuilder
     ) {
         self.fetchMovies = fetchMovies
         self.fetchGenres = fetchGenres
@@ -72,7 +71,7 @@ final class MoviesViewController: UIViewController {
         self.addToWatchlist = addToWatchlist
         self.removeFromWatchlist = removeFromWatchlist
         self.imageURLBuilder = imageURLBuilder
-        self.searchDebouncer = Debouncer(interval: searchDebounce)
+        self.searchDebouncer = Debouncer(interval: .milliseconds(300))
         super.init(nibName: nil, bundle: nil)
     }
 

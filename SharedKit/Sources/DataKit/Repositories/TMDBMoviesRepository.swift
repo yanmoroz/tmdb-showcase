@@ -4,8 +4,8 @@ import DomainKit
 public struct TMDBMoviesRepository: MoviesRepository {
     private let client: TMDBAPIClient
 
-    public init(configuration: TMDBConfiguration, session: URLSession = .shared) {
-        self.client = TMDBAPIClient(configuration: configuration, session: session)
+    public init(configuration: TMDBConfiguration) {
+        self.client = TMDBAPIClient(configuration: configuration)
     }
 
     public func movies(query: MoviesQuery, page: Int) async throws(AppError) -> Page<Movie> {

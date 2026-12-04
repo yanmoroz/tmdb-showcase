@@ -3,17 +3,17 @@ import Foundation
 /// Presentation rules shared by the grid and the details screen.
 ///
 /// Flat values in, strings out — nothing here knows about a controller or a
-/// domain entity, which is what keeps `Common/` extractable later.
+/// domain entity.
 public enum MovieFormatting {
     /// Rendered in GMT because `TMDBDate` parses in GMT: in any zone west of it
     /// a 1 January release would otherwise read as the year before. The calendar
     /// is pinned for the same reason the locale used to be — under a Buddhist or
     /// Japanese calendar the year is not the one TMDB meant.
-    public static func year(_ releaseDate: Date?, in timeZone: TimeZone = .gmt) -> String? {
+    public static func year(_ releaseDate: Date?) -> String? {
         guard let releaseDate else { return nil }
 
         var calendar = Calendar(identifier: .gregorian)
-        calendar.timeZone = timeZone
+        calendar.timeZone = .gmt
         return String(calendar.component(.year, from: releaseDate))
     }
 

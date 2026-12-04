@@ -24,7 +24,8 @@ actor MovieCacheStore {
         )
     }
 
-    func save(_ page: Page<Movie>, for key: MoviesQueryKey, at date: Date = .now) {
+    func save(_ page: Page<Movie>, for key: MoviesQueryKey) {
+        let date = Date.now
         let stored: CachedMoviePage
         if let existing = storedPage(for: key) {
             stored = existing
@@ -58,7 +59,8 @@ actor MovieCacheStore {
         storedDetails(for: id)?.domain
     }
 
-    func save(_ details: MovieDetails, at date: Date = .now) {
+    func save(_ details: MovieDetails) {
+        let date = Date.now
         if let existing = storedDetails(for: details.id) {
             modelContext.delete(existing)
         }

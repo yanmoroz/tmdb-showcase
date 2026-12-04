@@ -26,7 +26,7 @@ actor GenreCacheStore {
         )
     }
 
-    func save(_ genres: [Genre], at date: Date = .now) {
+    func save(_ genres: [Genre], at date: Date) {
         let stored: CachedGenreCatalogue
         if let existing = storedCatalogue() {
             stored = existing

@@ -18,23 +18,15 @@ public struct CachingGenresRepository: GenresRepository {
     private let window: CacheWindow
 
     public init(wrapping wrapped: any GenresRepository, cache: MovieCache) {
-        self.init(
-            wrapping: wrapped,
-            cache: cache,
-            window: CacheWindow(duration: CacheFreshness.genres)
-        )
-    }
-
-    /// The window is a knob for tests, not for callers: how long a catalogue
-    /// stays fresh is DataKit's decision, not the app's.
-    init(wrapping wrapped: any GenresRepository, cache: MovieCache, window: CacheWindow) {
         self.wrapped = wrapped
         self.cache = cache.genres
-        self.window = window
+        self.window = CacheWindow(duration: CacheFreshness.genres)
     }
 
     public func genres() async throws(AppError) -> [Genre] {
-        let readAt = window.now
+        // Read once, so the freshness test and the write stamp cannot come from
+        // two different readings.
+        let readAt = Date.now
         let cached = await cache.genres()
 
         // An empty catalogue is never fresh: one blank answer from TMDB would

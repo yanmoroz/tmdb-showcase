@@ -8,19 +8,7 @@ import DomainKit
 /// *answered from disk*.
 struct CacheWindow: Sendable {
     let duration: TimeInterval
-    private let clock: @Sendable () -> Date
 
-    init(duration: TimeInterval, clock: @escaping @Sendable () -> Date = { .now }) {
-        self.duration = duration
-        self.clock = clock
-    }
-
-    /// Read once per operation, so the freshness test and the write stamp cannot
-    /// come from two different readings.
-    var now: Date { clock() }
-
-    /// Pure in its arguments: the clock is only for `now`.
-    ///
     /// A stamp in the future means the device clock moved backwards — the stored
     /// date is wall-clock and survives relaunch — and refetching is cheaper than
     /// trusting it.

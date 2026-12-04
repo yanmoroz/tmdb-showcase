@@ -10,10 +10,6 @@ public struct MovieCache: Sendable {
     /// cache rather than not at all.
     public init?() {
         guard let container = try? MovieCacheContainer.make() else { return nil }
-        self.init(container: container)
-    }
-
-    init(container: ModelContainer) {
         self.movies = MovieCacheStore(modelContainer: container)
         self.genres = GenreCacheStore(modelContainer: container)
     }

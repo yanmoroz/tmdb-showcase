@@ -14,18 +14,12 @@ import SwiftData
 /// with different schemas fail to open, and `MovieCache.init?()` would swallow
 /// that as "run uncached" — a cache that silently stops working.
 enum MovieCacheContainer {
-    static let defaultDirectory = URL.cachesDirectory
+    private static let directory = URL.cachesDirectory
         .appending(path: "MovieCache", directoryHint: .isDirectory)
 
-    /// `directory` is ignored when `inMemory` is true.
-    static func make(inMemory: Bool = false, in directory: URL = defaultDirectory) throws -> ModelContainer {
-        let configuration: ModelConfiguration
-        if inMemory {
-            configuration = ModelConfiguration(isStoredInMemoryOnly: true)
-        } else {
-            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-            configuration = ModelConfiguration(url: directory.appending(path: "MovieCache.store"))
-        }
+    static func make() throws -> ModelContainer {
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        let configuration = ModelConfiguration(url: directory.appending(path: "MovieCache.store"))
 
         return try ModelContainer(for: Schema(MovieCacheSchema.models), configurations: configuration)
     }

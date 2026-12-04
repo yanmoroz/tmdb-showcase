@@ -5,11 +5,9 @@ import DomainKit
 /// where an ``AppError`` is born.
 struct TMDBAPIClient: Sendable {
     private let configuration: TMDBConfiguration
-    private let session: URLSession
 
-    init(configuration: TMDBConfiguration, session: URLSession = .shared) {
+    init(configuration: TMDBConfiguration) {
         self.configuration = configuration
-        self.session = session
     }
 
     func get<Response: Decodable>(
@@ -17,7 +15,7 @@ struct TMDBAPIClient: Sendable {
         as responseType: Response.Type
     ) async throws(AppError) -> Response {
         do {
-            let (data, response) = try await session.data(for: endpoint.urlRequest(configuration))
+            let (data, response) = try await URLSession.shared.data(for: endpoint.urlRequest(configuration))
 
             guard let http = response as? HTTPURLResponse else {
                 throw AppError.unknown

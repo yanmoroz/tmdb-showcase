@@ -4,8 +4,8 @@ import DomainKit
 public struct TMDBGenresRepository: GenresRepository {
     private let client: TMDBAPIClient
 
-    public init(configuration: TMDBConfiguration, session: URLSession = .shared) {
-        self.client = TMDBAPIClient(configuration: configuration, session: session)
+    public init(configuration: TMDBConfiguration) {
+        self.client = TMDBAPIClient(configuration: configuration)
     }
 
     public func genres() async throws(AppError) -> [Genre] {

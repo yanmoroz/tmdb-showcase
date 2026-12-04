@@ -11,18 +11,12 @@ import SwiftData
 /// Named, and in its own directory, so it cannot collide with the cache — which
 /// is exactly the failure `MovieCacheContainer` was renamed to avoid.
 enum WatchlistContainer {
-    static let defaultDirectory = URL.applicationSupportDirectory
+    private static let directory = URL.applicationSupportDirectory
         .appending(path: "Watchlist", directoryHint: .isDirectory)
 
-    /// `directory` is ignored when `inMemory` is true.
-    static func make(inMemory: Bool = false, in directory: URL = defaultDirectory) throws -> ModelContainer {
-        let configuration: ModelConfiguration
-        if inMemory {
-            configuration = ModelConfiguration(isStoredInMemoryOnly: true)
-        } else {
-            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-            configuration = ModelConfiguration(url: directory.appending(path: "Watchlist.store"))
-        }
+    static func make() throws -> ModelContainer {
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        let configuration = ModelConfiguration(url: directory.appending(path: "Watchlist.store"))
 
         return try ModelContainer(
             for: Schema(versionedSchema: WatchlistSchemaV1.self),
