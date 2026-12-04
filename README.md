@@ -35,13 +35,13 @@ TMDB-Showcase.xcworkspace           open this, not the individual projects
 ├── MVVM-App/
 ├── VIPER-App/
 ├── VIP-App/
-└── TCA-App/                        planned, not in the repository yet
+└── TCA-App/
 ```
 
 | Document | What it holds |
 | --- | --- |
 | [SharedKit/README.md](SharedKit/README.md) | The layer boundaries every implementation must respect, and what lives where in `DomainKit` and `DataKit` |
-| [PresentationKit/README.md](PresentationKit/README.md) | What the UIKit apps share, and the rule for what belongs there |
+| [PresentationKit/README.md](PresentationKit/README.md) | What the apps share, and the rule for what belongs there |
 | `<Name>-App/README.md` | How that architecture is applied: structure, contract, pitfalls |
 
 ## Demo app: Movie Catalog
@@ -73,14 +73,14 @@ TMDB is geo-blocked at the CDN for RU/BY. The block answers 403 with an empty bo
 
 Each `-App` project departs from the Xcode template the same way. The app READMEs do not repeat this.
 
-- **No storyboards, no xibs.** `Main.storyboard` and `LaunchScreen.storyboard` are removed together with `INFOPLIST_KEY_UIMainStoryboardFile` and `INFOPLIST_KEY_UILaunchStoryboardName`, and the scene manifest has no `UISceneStoryboardFile`; `SceneDelegate` builds the window and the root controller in code.
+- **No storyboards, no xibs.** `Main.storyboard` and `LaunchScreen.storyboard` are removed together with `INFOPLIST_KEY_UIMainStoryboardFile` and `INFOPLIST_KEY_UILaunchStoryboardName`, and the scene manifest has no `UISceneStoryboardFile`; `SceneDelegate` builds the window and the root controller in code. TCA-App is SwiftUI: an `App` struct with a `WindowGroup` takes the place of both delegates.
 - **No tests.** Neither the unit nor the UI test target from the template is kept: the repository demonstrates the architectures themselves, not how testable each one is.
-- **`Info.plist` is a real file** (`INFOPLIST_FILE`) alongside `GENERATE_INFOPLIST_FILE`. It holds only what build settings cannot express: `TMDBAccessToken`, the scene manifest and an empty `UILaunchScreen` dictionary. Orientations and other `INFOPLIST_KEY_*` stay in build settings.
+- **`Info.plist` is a real file** (`INFOPLIST_FILE`) alongside `GENERATE_INFOPLIST_FILE`. It holds only what build settings cannot express: `TMDBAccessToken`, the scene manifest and an empty `UILaunchScreen` dictionary. TCA-App has no scene manifest there: `INFOPLIST_KEY_UIApplicationSceneManifest_Generation` lets Xcode generate it for the SwiftUI lifecycle. Orientations and other `INFOPLIST_KEY_*` stay in build settings.
 - **Token path: `Config.xcconfig` → `Info.plist` → `AppConfig.swift`.** `Config.xcconfig` sits in the repository root and is each project's base configuration (`../Config.xcconfig`). `AppConfig` is the only place that touches `Bundle.main`; a missing or placeholder token aborts the app at launch.
-- **`import DataKit` appears only in `SceneDelegate`, `CompositionRoot` and `AppConfig`.** `SceneDelegate` opens the stores and builds the repositories; screens take use cases.
+- **`import DataKit` appears only in `SceneDelegate`, `CompositionRoot` and `AppConfig`.** `SceneDelegate` opens the stores and builds the repositories; screens take use cases. In TCA-App the `App` struct, `TCAApp`, does the scene delegate's part.
 - **Build settings:** `IPHONEOS_DEPLOYMENT_TARGET = 17.0` on the project, `SWIFT_VERSION = 6.0`, `SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor` with `SWIFT_APPROACHABLE_CONCURRENCY`. Presentation is main-actor isolated by default; leaving that actor is written out as `nonisolated`. The packages build with their own flags.
-- **Bundle ID** `yanmoroz.tmdb.<architecture>` (`mvc`, `mvp`, `mvvm`, `viper`, `vip`), iPhone + iPad.
-- **Packages linked by the app target:** `DomainKit`, `DataKit`, `PresentationKit`, `Nuke`, `NukeUI`, `YouTubeiOSPlayerHelper`. `SharedKit` and `PresentationKit` are attached to the workspace, so a project opened on its own will not resolve them.
+- **Bundle ID** `yanmoroz.tmdb.<architecture>` (`mvc`, `mvp`, `mvvm`, `viper`, `vip`, `tca`), iPhone + iPad.
+- **Packages linked by the app target:** `DomainKit`, `DataKit`, `PresentationKit`, `Nuke`, `NukeUI`, `YouTubeiOSPlayerHelper`, and in TCA-App also `ComposableArchitecture`. `SharedKit` and `PresentationKit` are attached to the workspace, so a project opened on its own will not resolve them.
 
 ## Stack
 
@@ -107,4 +107,4 @@ string catalogues for no gain on the thing this repository is actually comparing
 1. Sign up at [themoviedb.org](https://www.themoviedb.org/signup) and take the **API Read Access Token** (v4, a long JWT) from Settings → API. The short v3 API key will not do — requests go out with an `Authorization: Bearer` header
 2. Copy `Config.xcconfig.example` to `Config.xcconfig` **in the repository root** and paste the token. The file is gitignored
 3. From RU/BY, switch on a VPN to reach the API
-4. Open `TMDB-Showcase.xcworkspace`, pick a scheme named after the app (`MVC-App`, `MVP-App`, `MVVM-App`, `VIPER-App`, `VIP-App`) and an iOS 17+ simulator
+4. Open `TMDB-Showcase.xcworkspace`, pick a scheme named after the app (`MVC-App`, `MVP-App`, `MVVM-App`, `VIPER-App`, `VIP-App`, `TCA-App`) and an iOS 17+ simulator
