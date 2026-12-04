@@ -11,10 +11,13 @@
       location = "group:MVP-App/MVP-App.xcodeproj">
    </FileRef>
    <FileRef
+      location = "group:MVVM-App/MVVM-App.xcodeproj">
+   </FileRef>
+   <FileRef
       location = "group:VIPER-App/VIPER-App.xcodeproj">
    </FileRef>
    <FileRef
-      location = "group:MVVM-App/MVVM-App.xcodeproj">
+      location = "group:VIP-App/VIP-App.xcodeproj">
    </FileRef>
    <FileRef
       location = "group:SharedKit">
