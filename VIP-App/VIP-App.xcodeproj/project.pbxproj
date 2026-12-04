@@ -7,17 +7,18 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		D8175D21997C5DCDA572B6F4 /* YouTubeiOSPlayerHelper in Frameworks */ = {isa = PBXBuildFile; productRef = 62EDDBD03358DF7A6108D1A1 /* YouTubeiOSPlayerHelper */; };
-		FCA25ED26B50B9D0EEED278D /* NukeUI in Frameworks */ = {isa = PBXBuildFile; productRef = 3C36EC7F66624920A712F7D0 /* NukeUI */; };
+		38E7C0534A51E5C7352E5CF1 /* DomainKit in Frameworks */ = {isa = PBXBuildFile; productRef = 4A5CE10AAAF81F3AC24831D5 /* DomainKit */; };
 		43938440D845C63259F859AC /* DataKit in Frameworks */ = {isa = PBXBuildFile; productRef = E14DB2EB677DF919EC7528BC /* DataKit */; };
 		C38DE7F641F6DF32BD7FE5C3 /* Nuke in Frameworks */ = {isa = PBXBuildFile; productRef = C29852D5C9F49DDD8A8E72F3 /* Nuke */; };
+		D8175D21997C5DCDA572B6F4 /* YouTubeiOSPlayerHelper in Frameworks */ = {isa = PBXBuildFile; productRef = 62EDDBD03358DF7A6108D1A1 /* YouTubeiOSPlayerHelper */; };
 		F8D3FD555283C92848DA4C49 /* PresentationKit in Frameworks */ = {isa = PBXBuildFile; productRef = C66ED844C238D3EF6927B5E3 /* PresentationKit */; };
-		38E7C0534A51E5C7352E5CF1 /* DomainKit in Frameworks */ = {isa = PBXBuildFile; productRef = 4A5CE10AAAF81F3AC24831D5 /* DomainKit */; };
+		FCA25ED26B50B9D0EEED278D /* NukeUI in Frameworks */ = {isa = PBXBuildFile; productRef = 3C36EC7F66624920A712F7D0 /* NukeUI */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		FE66D3CA802890C5AA0F0B0E /* Config.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config.xcconfig; sourceTree = "<group>"; };
 		81E41F3362AD40C2977F5392 /* VIP-App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "VIP-App.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		FE66D3CA802890C5AA0F0B0E /* Config.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config.xcconfig; sourceTree = "<group>"; };
+		A3D1F00E30C3000000ABCDEF /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -58,21 +59,22 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		E56CB0A52BED47FB503901BD /* Products */ = {
-			isa = PBXGroup;
-			children = (
-				81E41F3362AD40C2977F5392 /* VIP-App.app */,
-			);
-			name = Products;
-			sourceTree = "<group>";
-		};
 		614E6A0CD557EBCA4E00389D = {
 			isa = PBXGroup;
 			children = (
 				FE66D3CA802890C5AA0F0B0E /* Config.xcconfig */,
 				68962D24B5D9660B067E6855 /* VIP-App */,
 				E56CB0A52BED47FB503901BD /* Products */,
+				A3D1F00E30C3000000ABCDEF /* README.md */,
 			);
+			sourceTree = "<group>";
+		};
+		E56CB0A52BED47FB503901BD /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				81E41F3362AD40C2977F5392 /* VIP-App.app */,
+			);
+			name = Products;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -165,6 +167,68 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin XCBuildConfiguration section */
+		2D5C1E046D29967F95DBFAA8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = FE66D3CA802890C5AA0F0B0E /* Config.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = NF5X2BH93G;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "VIP-App/Info.plist";
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = yanmoroz.tmdb.vip;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		473C9DF8DC8449E3A3E2D118 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = FE66D3CA802890C5AA0F0B0E /* Config.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = NF5X2BH93G;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "VIP-App/Info.plist";
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = yanmoroz.tmdb.vip;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
 		55202465F8BBCA0A347C73A0 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -226,68 +290,6 @@
 				SDKROOT = iphoneos;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
-			};
-			name = Debug;
-		};
-		2D5C1E046D29967F95DBFAA8 /* Release */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = FE66D3CA802890C5AA0F0B0E /* Config.xcconfig */;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = NF5X2BH93G;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = "VIP-App/Info.plist";
-				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = yanmoroz.tmdb.vip;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				STRING_CATALOG_GENERATE_SYMBOLS = YES;
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 6.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-			};
-			name = Release;
-		};
-		473C9DF8DC8449E3A3E2D118 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = FE66D3CA802890C5AA0F0B0E /* Config.xcconfig */;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = NF5X2BH93G;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = "VIP-App/Info.plist";
-				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = yanmoroz.tmdb.vip;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				STRING_CATALOG_GENERATE_SYMBOLS = YES;
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 6.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
 		};
@@ -391,32 +393,32 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		C29852D5C9F49DDD8A8E72F3 /* Nuke */ = {
+		3C36EC7F66624920A712F7D0 /* NukeUI */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 2F5AFE36F9FB09F6D71D9CFF /* XCRemoteSwiftPackageReference "Nuke" */;
-			productName = Nuke;
+			productName = NukeUI;
 		};
 		4A5CE10AAAF81F3AC24831D5 /* DomainKit */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = DomainKit;
-		};
-		E14DB2EB677DF919EC7528BC /* DataKit */ = {
-			isa = XCSwiftPackageProductDependency;
-			productName = DataKit;
 		};
 		62EDDBD03358DF7A6108D1A1 /* YouTubeiOSPlayerHelper */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = C0E3A70562571745DDC31E6A /* XCRemoteSwiftPackageReference "youtube-ios-player-helper" */;
 			productName = YouTubeiOSPlayerHelper;
 		};
-		3C36EC7F66624920A712F7D0 /* NukeUI */ = {
+		C29852D5C9F49DDD8A8E72F3 /* Nuke */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 2F5AFE36F9FB09F6D71D9CFF /* XCRemoteSwiftPackageReference "Nuke" */;
-			productName = NukeUI;
+			productName = Nuke;
 		};
 		C66ED844C238D3EF6927B5E3 /* PresentationKit */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = PresentationKit;
+		};
+		E14DB2EB677DF919EC7528BC /* DataKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = DataKit;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

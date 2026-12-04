@@ -15,7 +15,7 @@ is in its code, not when it got there.
 | 2   | MVP                               | ✅ done         | [MVP-App/README.md](MVP-App/README.md)     |
 | 3   | MVVM                              | ✅ done         | [MVVM-App/README.md](MVVM-App/README.md)   |
 | 4   | VIPER                             | ✅ done         | [VIPER-App/README.md](VIPER-App/README.md) |
-| 5   | VIP (Clean Swift)                 | ⏳ not started  |                                        |
+| 5   | VIP (Clean Swift)                 | ✅ done         | [VIP-App/README.md](VIP-App/README.md)     |
 | 6   | TCA (The Composable Architecture) | ⏳ not started  |                                        |
 
 "Done" means all four screens: the movies grid, the filter sheet, the details
@@ -34,8 +34,8 @@ TMDB-Showcase.xcworkspace           open this, not the individual projects
 ├── MVP-App/
 ├── MVVM-App/
 ├── VIPER-App/
-├── VIP-App/                        ┐ planned, not in the repository yet
-└── TCA-App/                        ┘
+├── VIP-App/
+└── TCA-App/                        planned, not in the repository yet
 ```
 
 | Document | What it holds |
@@ -79,7 +79,7 @@ Each `-App` project departs from the Xcode template the same way. The app README
 - **Token path: `Config.xcconfig` → `Info.plist` → `AppConfig.swift`.** `Config.xcconfig` sits in the repository root and is each project's base configuration (`../Config.xcconfig`). `AppConfig` is the only place that touches `Bundle.main`; a missing or placeholder token aborts the app at launch.
 - **`import DataKit` appears only in `SceneDelegate`, `CompositionRoot` and `AppConfig`.** `SceneDelegate` opens the stores and builds the repositories; screens take use cases.
 - **Build settings:** `IPHONEOS_DEPLOYMENT_TARGET = 17.0` on the project, `SWIFT_VERSION = 6.0`, `SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor` with `SWIFT_APPROACHABLE_CONCURRENCY`. Presentation is main-actor isolated by default; leaving that actor is written out as `nonisolated`. The packages build with their own flags.
-- **Bundle ID** `yanmoroz.tmdb.<architecture>` (`mvc`, `mvp`, `mvvm`, `viper`), iPhone + iPad.
+- **Bundle ID** `yanmoroz.tmdb.<architecture>` (`mvc`, `mvp`, `mvvm`, `viper`, `vip`), iPhone + iPad.
 - **Packages linked by the app target:** `DomainKit`, `DataKit`, `PresentationKit`, `Nuke`, `NukeUI`, `YouTubeiOSPlayerHelper`. `SharedKit` and `PresentationKit` are attached to the workspace, so a project opened on its own will not resolve them.
 
 ## Stack
@@ -107,4 +107,4 @@ string catalogues for no gain on the thing this repository is actually comparing
 1. Sign up at [themoviedb.org](https://www.themoviedb.org/signup) and take the **API Read Access Token** (v4, a long JWT) from Settings → API. The short v3 API key will not do — requests go out with an `Authorization: Bearer` header
 2. Copy `Config.xcconfig.example` to `Config.xcconfig` **in the repository root** and paste the token. The file is gitignored
 3. From RU/BY, switch on a VPN to reach the API
-4. Open `TMDB-Showcase.xcworkspace`, pick a scheme named after the app (`MVC-App`, `MVP-App`, `MVVM-App`, `VIPER-App`) and an iOS 17+ simulator
+4. Open `TMDB-Showcase.xcworkspace`, pick a scheme named after the app (`MVC-App`, `MVP-App`, `MVVM-App`, `VIPER-App`, `VIP-App`) and an iOS 17+ simulator
