@@ -8,13 +8,6 @@ import PresentationKit
 /// title, artwork, year, rating and overview are on screen before `/movie/{id}`
 /// is asked, and the rest appears when it answers.
 final class MovieDetailsViewController: UIViewController {
-    /// Only so a test can address one label among several; `firstSubview(of:)`
-    /// alone returns whichever comes first.
-    enum Identifier {
-        static let title = "movieDetails.title"
-        static let overview = "movieDetails.overview"
-    }
-
     private enum Details {
         case idle
         case loading(Task<Void, Never>)
@@ -168,12 +161,6 @@ final class MovieDetailsViewController: UIViewController {
         )
     }
 
-    /// Internal so a test can retry without reaching into the status view's
-    /// button, the same reason `MoviesViewController.applyFilter` is internal.
-    func reload() {
-        load()
-    }
-
     // MARK: - Rendering
 
     private var loadedDetails: MovieDetails? {
@@ -202,9 +189,6 @@ final class MovieDetailsViewController: UIViewController {
         backdropView.isHidden = model.backdropURL == nil
         posterView.url = model.posterURL
         posterView.isHidden = model.posterURL == nil
-
-        titleLabel.accessibilityIdentifier = Identifier.title
-        overviewLabel.accessibilityIdentifier = Identifier.overview
 
         titleLabel.text = model.title
         set(originalTitleLabel, model.originalTitle)
@@ -239,7 +223,7 @@ final class MovieDetailsViewController: UIViewController {
             button.title = "Retry"
             configuration.button = button
             configuration.buttonProperties.primaryAction = UIAction { [weak self] _ in
-                self?.reload()
+                self?.load()
             }
         }
         return configuration

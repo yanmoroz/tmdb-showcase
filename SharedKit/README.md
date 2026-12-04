@@ -6,7 +6,6 @@ A local Swift package holding the domain and data layers. Shared by all six impl
 | ---------------------- | -------------------------------------------------------------- | --------------- |
 | `DomainKit`            | Entities, `AppError`, repository and use case protocols          | ✅ Movies feature |
 | `DataKit`              | DTOs, TMDB API client, repository implementations, error mapping, SwiftData cache | ✅ Movies feature |
-| `DomainKitTestSupport` | Domain fixtures and stubs for all six `-App` test targets        | ✅               |
 
 Swift 6 language mode, iOS 17+. `DomainKit` imports nothing but `Foundation`.
 
@@ -33,7 +32,7 @@ load(query: .search(text))
 
 `MoviesQuery.search` cannot be built out of whitespace, so the compiler will not let the validation be skipped.
 
-**The token comes from outside.** `DataKit` never reads `Bundle.main`: the package also builds under `swift test`, where there is no host bundle. The app constructs `TMDBConfiguration(accessToken:)` and passes it to the repositories. A v4 Read Access Token goes in an `Authorization: Bearer` header — not a v3 `api_key` in the query.
+**The token comes from outside.** `DataKit` never reads `Bundle.main`: the token is in each app's bundle, not the package's. The app constructs `TMDBConfiguration(accessToken:)` and passes it to the repositories. A v4 Read Access Token goes in an `Authorization: Bearer` header — not a v3 `api_key` in the query.
 
 **Caching is a decorator, and the two resources cache differently.**
 `CachingMoviesRepository` and `CachingGenresRepository` wrap the TMDB ones and
@@ -83,7 +82,7 @@ Sources/DomainKit/
                     RemoveFromWatchlist
 ```
 
-A use case is a protocol with `callAsFunction` plus a struct implementation. Presentation depends on the protocol (`any FetchMoviesUseCase`), so presenter and view model tests substitute a use case stub rather than a fake repository.
+A use case is a protocol with `callAsFunction` plus a struct implementation. Presentation depends on the protocol (`any FetchMoviesUseCase`), not on a repository.
 
 `Movie` and `MovieDetails` are separate types rather than one type with optional fields: in a merged type `runtime: Int?` would mean both "not loaded yet" and "unknown" at once.
 
@@ -113,42 +112,10 @@ The package's single `do/catch` lives in `TMDBAPIClient`, and `AppError` is born
 
 ## Using it
 
-In an `-App` project the package is added as a local dependency, then `import DomainKit`. In a test target, `import DomainKitTestSupport`.
-
-Presentation tests stub the use case, since that is what presentation depends on:
-
-```swift
-let fetchMovies = FetchMoviesStub(
-    result: .success(.fixture(items: Movie.fixtures(count: 20), totalPages: 5))
-)
-```
-
-Domain tests go one level lower and stub the repository instead:
-
-```swift
-let repository = MoviesRepositoryStub(
-    moviesResult: .success(.fixture(items: Movie.fixtures(count: 20), totalPages: 5))
-)
-```
-
-Repository and use case stubs are actors with a call log (`moviesCalls`, `calls`). Fixtures are deterministic: dates come from `Fixtures.referenceDate`, never from the current moment.
+In an `-App` project the package is added as a local dependency, then `import DomainKit`.
 
 ## Verifying
 
 ```bash
 swift build --package-path SharedKit
 ```
-
-```bash
-swift test --package-path SharedKit
-```
-
-The default run is hermetic: the transport is swapped out through `URLProtocol`, so the tests need no simulator, no token and no VPN.
-
-A contract tier (`TMDBContractTests`) lives alongside it — five requests against the real TMDB. Fixtures pin yesterday's contract and will not notice if TMDB renames a field or stops accepting a `sort_by` string; only a live request catches that. The tier switches on when a token is present in the environment, and is reported as skipped otherwise:
-
-```bash
-TMDB_ACCESS_TOKEN="$(sed -n 's/^TMDB_ACCESS_TOKEN[[:space:]]*=[[:space:]]*//p' Config.xcconfig | tr -d '[:space:]')" swift test --package-path SharedKit --filter TMDBContract
-```
-
-From RU/BY it needs a VPN — TMDB is blocked at the CDN.

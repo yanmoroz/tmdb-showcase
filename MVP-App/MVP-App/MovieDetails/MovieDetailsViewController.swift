@@ -6,13 +6,6 @@ import PresentationKit
 /// Draws the card the presenter projects. It holds no `MovieDetails`, no `Task`
 /// and no idea whether anything is still loading.
 final class MovieDetailsViewController: UIViewController {
-    /// Only so a test can address one label among several; `firstSubview(of:)`
-    /// alone returns whichever comes first.
-    enum Identifier {
-        static let title = "movieDetails.title"
-        static let overview = "movieDetails.overview"
-    }
-
     private let presenter: MovieDetailsPresenter
 
     private lazy var bookmarkItem = UIBarButtonItem(
@@ -102,9 +95,6 @@ final class MovieDetailsViewController: UIViewController {
         style(genresLabel, .footnote, .secondaryLabel)
         style(taglineLabel, .callout, .secondaryLabel)
         style(overviewLabel, .body, .label)
-
-        titleLabel.accessibilityIdentifier = Identifier.title
-        overviewLabel.accessibilityIdentifier = Identifier.overview
 
         let summary = UIStackView(arrangedSubviews: [
             titleLabel, originalTitleLabel, metadataLabel, genresLabel,

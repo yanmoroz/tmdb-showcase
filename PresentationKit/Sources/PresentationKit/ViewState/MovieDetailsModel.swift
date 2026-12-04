@@ -4,8 +4,7 @@ import DomainKit
 /// Everything the details screen draws, flat and already formatted.
 ///
 /// A pure projection of the seed plus whatever has loaded. The rules about which
-/// fields count as absent live here, where they can be tested without standing a
-/// view up.
+/// fields count as absent live here, not in the view.
 public struct MovieDetailsModel: Equatable {
     public let title: String
     public let posterURL: URL?

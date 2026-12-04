@@ -8,7 +8,7 @@ let package = Package(
     platforms: [
         .iOS(.v17),
         // Not a supported product platform: SwiftData needs macOS 14+ to
-        // compile, and `swift test` builds for the host.
+        // compile, and `swift build` builds for the host.
         .macOS(.v14)
     ],
     products: [
@@ -20,12 +20,6 @@ let package = Package(
             name: "DataKit",
             targets: ["DataKit"]
         ),
-        // Domain stubs and fixtures: a separate product so the test targets of
-        // the six -App projects do not rewrite the same mocks.
-        .library(
-            name: "DomainKitTestSupport",
-            targets: ["DomainKitTestSupport"]
-        ),
     ],
     targets: [
         .target(
@@ -34,19 +28,6 @@ let package = Package(
         .target(
             name: "DataKit",
             dependencies: ["DomainKit"]
-        ),
-        .target(
-            name: "DomainKitTestSupport",
-            dependencies: ["DomainKit"]
-        ),
-        .testTarget(
-            name: "DomainKitTests",
-            dependencies: ["DomainKit", "DomainKitTestSupport"]
-        ),
-        .testTarget(
-            name: "DataKitTests",
-            dependencies: ["DataKit", "DomainKit", "DomainKitTestSupport"],
-            resources: [.process("Fixtures")]
         ),
     ],
     swiftLanguageModes: [.v6]

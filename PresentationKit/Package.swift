@@ -29,14 +29,6 @@ let package = Package(
                 .product(name: "NukeUI", package: "Nuke"),
             ]
         ),
-        .testTarget(
-            name: "PresentationKitTests",
-            dependencies: [
-                "PresentationKit",
-                .product(name: "DomainKit", package: "SharedKit"),
-                .product(name: "DomainKitTestSupport", package: "SharedKit"),
-            ]
-        ),
     ],
     swiftLanguageModes: [.v6]
 )

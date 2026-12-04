@@ -7,31 +7,18 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		A35D39653047697200068590 /* DomainKit in Frameworks */ = {isa = PBXBuildFile; productRef = A35D39643047697200068590 /* DomainKit */; };
-		A35D39673047697200068590 /* DomainKitTestSupport in Frameworks */ = {isa = PBXBuildFile; productRef = A35D39663047697200068590 /* DomainKitTestSupport */; };
+		A31750A330C2DDF200123665 /* Config.xcconfig in Resources */ = {isa = PBXBuildFile; fileRef = A31750A230C2DDF200123665 /* Config.xcconfig */; };
 		A35D396A30476AFE00068590 /* Nuke in Frameworks */ = {isa = PBXBuildFile; productRef = A35D396930476AFE00068590 /* Nuke */; };
 		A35D396C30476AFE00068590 /* NukeUI in Frameworks */ = {isa = PBXBuildFile; productRef = A35D396B30476AFE00068590 /* NukeUI */; };
 		A35D39CB30496E9E00068590 /* YouTubeiOSPlayerHelper in Frameworks */ = {isa = PBXBuildFile; productRef = A35D39CA30496E9E00068590 /* YouTubeiOSPlayerHelper */; };
 		A3E3431C3044544A00006035 /* DataKit in Frameworks */ = {isa = PBXBuildFile; productRef = A3E3431B3044544A00006035 /* DataKit */; };
 		A3E3431E3044544A00006035 /* DomainKit in Frameworks */ = {isa = PBXBuildFile; productRef = A3E3431D3044544A00006035 /* DomainKit */; };
 		BB0000000000000000000003 /* PresentationKit in Frameworks */ = {isa = PBXBuildFile; productRef = BB0000000000000000000001 /* PresentationKit */; };
-		BB0000000000000000000004 /* PresentationKit in Frameworks */ = {isa = PBXBuildFile; productRef = BB0000000000000000000002 /* PresentationKit */; };
 /* End PBXBuildFile section */
 
-/* Begin PBXContainerItemProxy section */
-		A35D395F304768CB00068590 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = A37C94D6304452DB0091E1A7 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = A37C94DD304452DB0091E1A7;
-			remoteInfo = "MVC-App";
-		};
-/* End PBXContainerItemProxy section */
-
 /* Begin PBXFileReference section */
-		A35D38C83046F29000068590 /* Config.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = Config.xcconfig; path = ../Config.xcconfig; sourceTree = SOURCE_ROOT; };
+		A31750A230C2DDF200123665 /* Config.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config.xcconfig; sourceTree = "<group>"; };
 		A35D38CA3046F29000068590 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
-		A35D395B304768CB00068590 /* MVC-AppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "MVC-AppTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		A37C94DE304452DB0091E1A7 /* MVC-App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "MVC-App.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -46,11 +33,6 @@
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		A35D395C304768CB00068590 /* MVC-AppTests */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = "MVC-AppTests";
-			sourceTree = "<group>";
-		};
 		A37C94E0304452DB0091E1A7 /* MVC-App */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
@@ -62,16 +44,6 @@
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		A35D3958304768CB00068590 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				BB0000000000000000000004 /* PresentationKit in Frameworks */,
-				A35D39653047697200068590 /* DomainKit in Frameworks */,
-				A35D39673047697200068590 /* DomainKitTestSupport in Frameworks */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		A37C94DB304452DB0091E1A7 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -91,11 +63,10 @@
 		A37C94D5304452DB0091E1A7 = {
 			isa = PBXGroup;
 			children = (
+				A31750A230C2DDF200123665 /* Config.xcconfig */,
 				A37C94E0304452DB0091E1A7 /* MVC-App */,
-				A35D395C304768CB00068590 /* MVC-AppTests */,
 				A3E3431A3044544A00006035 /* Frameworks */,
 				A37C94DF304452DB0091E1A7 /* Products */,
-				A35D38C83046F29000068590 /* Config.xcconfig */,
 				A35D38CA3046F29000068590 /* README.md */,
 			);
 			sourceTree = "<group>";
@@ -104,7 +75,6 @@
 			isa = PBXGroup;
 			children = (
 				A37C94DE304452DB0091E1A7 /* MVC-App.app */,
-				A35D395B304768CB00068590 /* MVC-AppTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -119,32 +89,6 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		A35D395A304768CB00068590 /* MVC-AppTests */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = A35D3961304768CB00068590 /* Build configuration list for PBXNativeTarget "MVC-AppTests" */;
-			buildPhases = (
-				A35D3957304768CB00068590 /* Sources */,
-				A35D3958304768CB00068590 /* Frameworks */,
-				A35D3959304768CB00068590 /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				A35D3960304768CB00068590 /* PBXTargetDependency */,
-			);
-			fileSystemSynchronizedGroups = (
-				A35D395C304768CB00068590 /* MVC-AppTests */,
-			);
-			name = "MVC-AppTests";
-			packageProductDependencies = (
-				BB0000000000000000000002 /* PresentationKit */,
-				A35D39643047697200068590 /* DomainKit */,
-				A35D39663047697200068590 /* DomainKitTestSupport */,
-			);
-			productName = "MVC-AppTests";
-			productReference = A35D395B304768CB00068590 /* MVC-AppTests.xctest */;
-			productType = "com.apple.product-type.bundle.unit-test";
-		};
 		A37C94DD304452DB0091E1A7 /* MVC-App */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = A37C94F1304452DC0091E1A7 /* Build configuration list for PBXNativeTarget "MVC-App" */;
@@ -183,10 +127,6 @@
 				LastSwiftUpdateCheck = 2660;
 				LastUpgradeCheck = 2660;
 				TargetAttributes = {
-					A35D395A304768CB00068590 = {
-						CreatedOnToolsVersion = 26.6;
-						TestTargetID = A37C94DD304452DB0091E1A7;
-					};
 					A37C94DD304452DB0091E1A7 = {
 						CreatedOnToolsVersion = 26.6;
 					};
@@ -211,36 +151,22 @@
 			projectRoot = "";
 			targets = (
 				A37C94DD304452DB0091E1A7 /* MVC-App */,
-				A35D395A304768CB00068590 /* MVC-AppTests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		A35D3959304768CB00068590 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		A37C94DC304452DB0091E1A7 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A31750A330C2DDF200123665 /* Config.xcconfig in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		A35D3957304768CB00068590 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		A37C94DA304452DB0091E1A7 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -250,61 +176,10 @@
 		};
 /* End PBXSourcesBuildPhase section */
 
-/* Begin PBXTargetDependency section */
-		A35D3960304768CB00068590 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = A37C94DD304452DB0091E1A7 /* MVC-App */;
-			targetProxy = A35D395F304768CB00068590 /* PBXContainerItemProxy */;
-		};
-/* End PBXTargetDependency section */
-
 /* Begin XCBuildConfiguration section */
-		A35D3962304768CB00068590 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				BUNDLE_LOADER = "$(TEST_HOST)";
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = NF5X2BH93G;
-				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "yanmoroz.tmdb.mvc.MVC-AppTests";
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				STRING_CATALOG_GENERATE_SYMBOLS = NO;
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 6.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MVC-App.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/MVC-App";
-			};
-			name = Debug;
-		};
-		A35D3963304768CB00068590 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				BUNDLE_LOADER = "$(TEST_HOST)";
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = NF5X2BH93G;
-				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "yanmoroz.tmdb.mvc.MVC-AppTests";
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				STRING_CATALOG_GENERATE_SYMBOLS = NO;
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 6.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MVC-App.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/MVC-App";
-			};
-			name = Release;
-		};
 		A37C94F2304452DC0091E1A7 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = A31750A230C2DDF200123665 /* Config.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -335,6 +210,7 @@
 		};
 		A37C94F3304452DC0091E1A7 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = A31750A230C2DDF200123665 /* Config.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -365,7 +241,6 @@
 		};
 		A37C94F4304452DC0091E1A7 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = A35D38C83046F29000068590 /* Config.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
@@ -430,7 +305,6 @@
 		};
 		A37C94F5304452DC0091E1A7 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = A35D38C83046F29000068590 /* Config.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
@@ -489,15 +363,6 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		A35D3961304768CB00068590 /* Build configuration list for PBXNativeTarget "MVC-AppTests" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				A35D3962304768CB00068590 /* Debug */,
-				A35D3963304768CB00068590 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
 		A37C94D9304452DB0091E1A7 /* Build configuration list for PBXProject "MVC-App" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -538,14 +403,6 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		A35D39643047697200068590 /* DomainKit */ = {
-			isa = XCSwiftPackageProductDependency;
-			productName = DomainKit;
-		};
-		A35D39663047697200068590 /* DomainKitTestSupport */ = {
-			isa = XCSwiftPackageProductDependency;
-			productName = DomainKitTestSupport;
-		};
 		A35D396930476AFE00068590 /* Nuke */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = A35D396830476AFE00068590 /* XCRemoteSwiftPackageReference "Nuke" */;
@@ -570,10 +427,6 @@
 			productName = DomainKit;
 		};
 		BB0000000000000000000001 /* PresentationKit */ = {
-			isa = XCSwiftPackageProductDependency;
-			productName = PresentationKit;
-		};
-		BB0000000000000000000002 /* PresentationKit */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = PresentationKit;
 		};

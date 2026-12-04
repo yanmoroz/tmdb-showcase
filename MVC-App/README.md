@@ -18,8 +18,6 @@ The demo app on UIKit + MVC. Domain and data come from [SharedKit](../SharedKit/
 
 **Token path: `Config.xcconfig` → `Info.plist` → `AppConfig`.** `Config.xcconfig` sits in the repository root and is wired to the project as its base configuration (`../Config.xcconfig`). [AppConfig.swift](MVC-App/AppConfig.swift) reads the token and is the only place that touches `Bundle.main`. A missing token aborts the app at launch.
 
-**`SceneDelegate` skips the real stack under tests.** Unit tests build their own controllers, and assembling the production stack would read the token — so a machine without the gitignored `Config.xcconfig` could not run a single test, even though none of them touch the network. The scene is detected as a test run through `XCTestConfigurationFilePath` in the environment.
-
 **Open `TMDB-Showcase.xcworkspace`.** `SharedKit` is attached as a local package of the workspace; opening `MVC-App.xcodeproj` on its own will not resolve `DomainKit` and `DataKit`.
 
 **`MainActor` by default** — `SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor` together with `SWIFT_APPROACHABLE_CONCURRENCY`. Presentation code is main-actor isolated without annotations, and leaving that actor is written out explicitly as `nonisolated`. This does not extend to `SharedKit`, which builds with its own flags.
@@ -29,22 +27,21 @@ The demo app on UIKit + MVC. Domain and data come from [SharedKit](../SharedKit/
 ```
 MVC-App/
 ├── MVC-App.xcodeproj
-├── MVC-App/
-│   ├── AppDelegate.swift
-│   ├── SceneDelegate.swift          window; opens the stores
-│   ├── CompositionRoot.swift        builds the tab bar and both stacks
-│   ├── AppConfig.swift              reads the TMDB token from Info.plist
-│   ├── Movies/
-│   │   ├── MoviesViewController.swift
-│   │   ├── MoviesFeed.swift
-│   │   └── MoviesFilterViewController.swift
-│   ├── MovieDetails/                the screen both tabs push
-│   │   └── MovieDetailsViewController.swift
-│   ├── Watchlist/
-│   │   └── WatchlistViewController.swift
-│   ├── Info.plist
-│   └── Assets.xcassets
-└── MVC-AppTests/
+└── MVC-App/
+    ├── AppDelegate.swift
+    ├── SceneDelegate.swift          window; opens the stores
+    ├── CompositionRoot.swift        builds the tab bar and both stacks
+    ├── AppConfig.swift              reads the TMDB token from Info.plist
+    ├── Movies/
+    │   ├── MoviesViewController.swift
+    │   ├── MoviesFeed.swift
+    │   └── MoviesFilterViewController.swift
+    ├── MovieDetails/                the screen both tabs push
+    │   └── MovieDetailsViewController.swift
+    ├── Watchlist/
+    │   └── WatchlistViewController.swift
+    ├── Info.plist
+    └── Assets.xcassets
 ```
 
 The views, the formatting, `MoviesFilter` and the details projection live in [PresentationKit](../PresentationKit), shared with the other UIKit apps: a poster cell and a date-to-year rule are not architectural choices, and rewriting them per app would make the comparison noisier, not sharper.
@@ -73,7 +70,7 @@ Empty states — loading, no results, and failure with a retry button — are bu
 
 Search reuses two things from the domain rather than reimplementing them. `SearchText`'s failable initialiser *is* the "blank input is no reason to hit the network" rule — `nil` means fall back to whatever the filter says, and no whitespace trimming is written here. And because `MoviesQuery` is `Hashable`, deleting typed text back to what is already on screen compares equal and reloads nothing.
 
-Debouncing lives in `Common/Debouncer.swift`, which cancels the previous piece of work inside `schedule`. Its interval is injected, so tests pass `.zero` and drain the main actor instead of waiting on wall-clock.
+Debouncing lives in `Common/Debouncer.swift`, which cancels the previous piece of work inside `schedule`.
 
 The filter turns the screen's single input into two independent ones. `MoviesFilter` is what the user configured; the search text is what they typed; the query is derived from both, and `didSet` on each input is what keeps them from drifting. That is why a filter survives a search: clear the field after filtering by Horror and Horror comes back, not popular.
 
@@ -87,10 +84,6 @@ The genre catalogue belongs to the filter screen rather than this one — nobody
 Routing is the plainest form available: the controller presents the modal itself and takes the result through a closure passed to the init. No coordinator, deliberately — that is the seam VIPER's Router and TCA's navigation state will differ on.
 
 Search and filter cannot combine, because TMDB's search endpoint accepts neither `with_genres` nor `sort_by` and `MoviesQuery` makes the combination unrepresentable. `/trending` accepts neither either. In the UI both show up as disabled controls — the filter button under a search or under Trending, the source control under a search — rather than as settings that silently do nothing.
-
-The tests in `MVC-AppTests` measure what that costs. To check pagination you have to stand the whole view up, find the `UICollectionView` by walking the hierarchy, and poll for an in-flight `Task` that is never exposed. Under MVP the same checks become a call to a presenter method.
-
-Because a retain cycle is easy to introduce here — the controller holds a `Task` and targets a `UIRefreshControl` — every test tracks whether its controller is deallocated afterwards, using the suite's `deinit` as teardown.
 
 ## Status
 
@@ -110,9 +103,7 @@ screen it pushed has no channel back.
 That also means a film never opened before still shows a usable card offline, with
 the failure inline rather than over it.
 
-Its `Model` is a pure projection of the seed plus whatever loaded, which is what the
-tests assert against — the labels get one test of their own to prove the projection
-reaches them. Next up are the remaining five architectures.
+Its `Model` is a pure projection of the seed plus whatever loaded. Next up are the remaining five architectures.
 
 The SwiftData cache is wired in `SceneDelegate`, the only place that knows about it:
 both controllers take use cases and cannot tell a cached answer from a live one.

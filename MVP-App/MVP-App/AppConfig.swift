@@ -3,8 +3,8 @@ import DataKit
 
 /// Reads the TMDB token the build injected through `Config.xcconfig` → Info.plist.
 ///
-/// Lives in the app rather than in DataKit: the package is also built by
-/// `swift test`, where there is no host bundle to read.
+/// Lives in the app rather than in DataKit: the token is in the app's bundle,
+/// not the package's.
 enum AppConfig {
     static let tmdb = TMDBConfiguration(accessToken: accessToken)
 

@@ -9,10 +9,10 @@ The demo app on UIKit + MVP. Domain and data come from [SharedKit](../SharedKit/
 ## Differences from the Xcode template
 
 - **No storyboards.** `Main.storyboard` and `LaunchScreen.storyboard` are removed together with `INFOPLIST_KEY_UIMainStoryboardFile` and `INFOPLIST_KEY_UILaunchStoryboardName`; `SceneDelegate` builds the window, and `Info.plist` carries an empty `UILaunchScreen` dictionary. The rule applies to all six `-App` projects.
-- **No UI test target.** Nothing here is driven through XCUITest.
+- **No test targets.** Neither the unit nor the UI test target from the template is kept.
 - **`Info.plist` is a real file** (`INFOPLIST_FILE`) alongside `GENERATE_INFOPLIST_FILE`, holding only what build settings cannot express: `TMDBAccessToken`, the scene manifest and `UILaunchScreen`.
-- **`IPHONEOS_DEPLOYMENT_TARGET = 17.0`** on the project and repeated on the test target; the app target adds no override of its own.
-- **`SWIFT_VERSION = 6.0`** on the app *and* the test target.
+- **`IPHONEOS_DEPLOYMENT_TARGET = 17.0`** on the project; the app target adds no override of its own.
+- **`SWIFT_VERSION = 6.0`** on the app target.
 - **`SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor`** with `SWIFT_APPROACHABLE_CONCURRENCY`. Presentation is main-actor isolated without annotations; leaving that actor is written out as `nonisolated`. `SharedKit` builds with its own flags.
 
 ## Token
@@ -24,7 +24,6 @@ The demo app on UIKit + MVP. Domain and data come from [SharedKit](../SharedKit/
 | target | products |
 | --- | --- |
 | `MVP-App` | `DomainKit`, `DataKit`, `PresentationKit`, `Nuke`, `NukeUI`, `YouTubeiOSPlayerHelper` |
-| `MVP-AppTests` | `DomainKit`, `DomainKitTestSupport`, `PresentationKit` |
 
 `SharedKit` is attached as a local package of the workspace, so opening `MVP-App.xcodeproj` on its own will not resolve `DomainKit` and `DataKit`.
 
@@ -33,30 +32,29 @@ The demo app on UIKit + MVP. Domain and data come from [SharedKit](../SharedKit/
 ```
 MVP-App/
 ├── MVP-App.xcodeproj
-├── MVP-App/
-│   ├── AppDelegate.swift
-│   ├── SceneDelegate.swift          window; opens the stores
-│   ├── CompositionRoot.swift        assembles each screen
-│   ├── AppConfig.swift              reads the TMDB token from Info.plist
-│   ├── Movies/
-│   │   ├── MoviesViewController.swift
-│   │   ├── MoviesView.swift         what the presenter may ask of the screen
-│   │   ├── MoviesPresenter.swift
-│   │   ├── MoviesFeed.swift
-│   │   ├── MoviesFilterViewController.swift
-│   │   ├── MoviesFilterView.swift
-│   │   └── MoviesFilterPresenter.swift
-│   ├── MovieDetails/
-│   │   ├── MovieDetailsViewController.swift
-│   │   ├── MovieDetailsView.swift
-│   │   └── MovieDetailsPresenter.swift
-│   ├── Watchlist/
-│   │   ├── WatchlistViewController.swift
-│   │   ├── WatchlistView.swift
-│   │   └── WatchlistPresenter.swift
-│   ├── Info.plist
-│   └── Assets.xcassets
-└── MVP-AppTests/
+└── MVP-App/
+    ├── AppDelegate.swift
+    ├── SceneDelegate.swift          window; opens the stores
+    ├── CompositionRoot.swift        assembles each screen
+    ├── AppConfig.swift              reads the TMDB token from Info.plist
+    ├── Movies/
+    │   ├── MoviesViewController.swift
+    │   ├── MoviesView.swift         what the presenter may ask of the screen
+    │   ├── MoviesPresenter.swift
+    │   ├── MoviesFeed.swift
+    │   ├── MoviesFilterViewController.swift
+    │   ├── MoviesFilterView.swift
+    │   └── MoviesFilterPresenter.swift
+    ├── MovieDetails/
+    │   ├── MovieDetailsViewController.swift
+    │   ├── MovieDetailsView.swift
+    │   └── MovieDetailsPresenter.swift
+    ├── Watchlist/
+    │   ├── WatchlistViewController.swift
+    │   ├── WatchlistView.swift
+    │   └── WatchlistPresenter.swift
+    ├── Info.plist
+    └── Assets.xcassets
 ```
 
 ## Running it
@@ -92,8 +90,7 @@ Worth knowing before reading the code:
 - **Assembly is three steps per screen**, and the third — `presenter.view = view` —
   fails silently, since `view` is `weak` and a missed assignment leaves a screen that
   builds, launches and never draws. `CompositionRoot` keeps that ritual in one method
-  per screen and `CompositionRootTests` asserts each one happened. MVC-App needs
-  neither.
+  per screen. MVC-App needs none of it.
 - **The filter sheet sends whole sections, not row deltas.** MVC reloads the two rows
   whose tick moved; here the presenter re-sends the rows and the controller reloads the
   section. At twenty rows with `.none` animation the difference is invisible, and the
@@ -118,7 +115,3 @@ reconciling a delete against a grid being scrolled. Both list screens re-read on
 `viewWillAppear`, because nothing here observes anything.
 
 All four screens are done. Next: the remaining four architectures.
-
-Each screen is tested twice over: a presenter suite that covers what
-[MVC-App](../MVC-App/README.md)'s controller suites cover while standing up no `UIView`,
-and a thin controller suite that the view honours its protocol against real UIKit.

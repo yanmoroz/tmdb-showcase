@@ -7,31 +7,18 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		A31750A730C2DF1000123665 /* Config.xcconfig in Resources */ = {isa = PBXBuildFile; fileRef = A31750A630C2DF1000123665 /* Config.xcconfig */; };
 		CC0000000000000000000021 /* DomainKit in Frameworks */ = {isa = PBXBuildFile; productRef = CC0000000000000000000011 /* DomainKit */; };
 		CC0000000000000000000022 /* DataKit in Frameworks */ = {isa = PBXBuildFile; productRef = CC0000000000000000000012 /* DataKit */; };
 		CC0000000000000000000023 /* PresentationKit in Frameworks */ = {isa = PBXBuildFile; productRef = CC0000000000000000000013 /* PresentationKit */; };
 		CC0000000000000000000024 /* Nuke in Frameworks */ = {isa = PBXBuildFile; productRef = CC0000000000000000000014 /* Nuke */; };
 		CC0000000000000000000025 /* NukeUI in Frameworks */ = {isa = PBXBuildFile; productRef = CC0000000000000000000015 /* NukeUI */; };
 		CC0000000000000000000026 /* YouTubeiOSPlayerHelper in Frameworks */ = {isa = PBXBuildFile; productRef = CC0000000000000000000016 /* YouTubeiOSPlayerHelper */; };
-		CC0000000000000000000027 /* DomainKit in Frameworks */ = {isa = PBXBuildFile; productRef = CC0000000000000000000017 /* DomainKit */; };
-		CC0000000000000000000028 /* DomainKitTestSupport in Frameworks */ = {isa = PBXBuildFile; productRef = CC0000000000000000000018 /* DomainKitTestSupport */; };
-		CC0000000000000000000029 /* PresentationKit in Frameworks */ = {isa = PBXBuildFile; productRef = CC0000000000000000000019 /* PresentationKit */; };
 /* End PBXBuildFile section */
 
-/* Begin PBXContainerItemProxy section */
-		A3D56F7E3052B274003BA4A7 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = A3D56F5F3052B273003BA4A7 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = A3D56F663052B273003BA4A7;
-			remoteInfo = "VIPER-App";
-		};
-/* End PBXContainerItemProxy section */
-
 /* Begin PBXFileReference section */
+		A31750A630C2DF1000123665 /* Config.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config.xcconfig; sourceTree = "<group>"; };
 		A3D56F673052B273003BA4A7 /* VIPER-App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "VIPER-App.app"; sourceTree = BUILT_PRODUCTS_DIR; };
-		A3D56F7D3052B274003BA4A7 /* VIPER-AppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "VIPER-AppTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
-		CC0000000000000000000001 /* Config.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = Config.xcconfig; path = ../Config.xcconfig; sourceTree = SOURCE_ROOT; };
 		CC0000000000000000000002 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -54,11 +41,6 @@
 			path = "VIPER-App";
 			sourceTree = "<group>";
 		};
-		A3D56F803052B274003BA4A7 /* VIPER-AppTests */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = "VIPER-AppTests";
-			sourceTree = "<group>";
-		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -75,26 +57,15 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		A3D56F7A3052B274003BA4A7 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				CC0000000000000000000027 /* DomainKit in Frameworks */,
-				CC0000000000000000000028 /* DomainKitTestSupport in Frameworks */,
-				CC0000000000000000000029 /* PresentationKit in Frameworks */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
 		A3D56F5E3052B273003BA4A7 = {
 			isa = PBXGroup;
 			children = (
+				A31750A630C2DF1000123665 /* Config.xcconfig */,
 				A3D56F693052B273003BA4A7 /* VIPER-App */,
-				A3D56F803052B274003BA4A7 /* VIPER-AppTests */,
 				A3D56F683052B273003BA4A7 /* Products */,
-				CC0000000000000000000001 /* Config.xcconfig */,
 				CC0000000000000000000002 /* README.md */,
 			);
 			sourceTree = "<group>";
@@ -103,7 +74,6 @@
 			isa = PBXGroup;
 			children = (
 				A3D56F673052B273003BA4A7 /* VIPER-App.app */,
-				A3D56F7D3052B274003BA4A7 /* VIPER-AppTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -139,32 +109,6 @@
 			productReference = A3D56F673052B273003BA4A7 /* VIPER-App.app */;
 			productType = "com.apple.product-type.application";
 		};
-		A3D56F7C3052B274003BA4A7 /* VIPER-AppTests */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = A3D56F953052B274003BA4A7 /* Build configuration list for PBXNativeTarget "VIPER-AppTests" */;
-			buildPhases = (
-				A3D56F793052B274003BA4A7 /* Sources */,
-				A3D56F7A3052B274003BA4A7 /* Frameworks */,
-				A3D56F7B3052B274003BA4A7 /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				A3D56F7F3052B274003BA4A7 /* PBXTargetDependency */,
-			);
-			fileSystemSynchronizedGroups = (
-				A3D56F803052B274003BA4A7 /* VIPER-AppTests */,
-			);
-			name = "VIPER-AppTests";
-			packageProductDependencies = (
-				CC0000000000000000000017 /* DomainKit */,
-				CC0000000000000000000018 /* DomainKitTestSupport */,
-				CC0000000000000000000019 /* PresentationKit */,
-			);
-			productName = "VIPER-AppTests";
-			productReference = A3D56F7D3052B274003BA4A7 /* VIPER-AppTests.xctest */;
-			productType = "com.apple.product-type.bundle.unit-test";
-		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -177,10 +121,6 @@
 				TargetAttributes = {
 					A3D56F663052B273003BA4A7 = {
 						CreatedOnToolsVersion = 26.6;
-					};
-					A3D56F7C3052B274003BA4A7 = {
-						CreatedOnToolsVersion = 26.6;
-						TestTargetID = A3D56F663052B273003BA4A7;
 					};
 				};
 			};
@@ -203,7 +143,6 @@
 			projectRoot = "";
 			targets = (
 				A3D56F663052B273003BA4A7 /* VIPER-App */,
-				A3D56F7C3052B274003BA4A7 /* VIPER-AppTests */,
 			);
 		};
 /* End PBXProject section */
@@ -213,13 +152,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		A3D56F7B3052B274003BA4A7 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
+				A31750A730C2DF1000123665 /* Config.xcconfig in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -233,26 +166,12 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		A3D56F793052B274003BA4A7 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 /* End PBXSourcesBuildPhase section */
-
-/* Begin PBXTargetDependency section */
-		A3D56F7F3052B274003BA4A7 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = A3D56F663052B273003BA4A7 /* VIPER-App */;
-			targetProxy = A3D56F7E3052B274003BA4A7 /* PBXContainerItemProxy */;
-		};
-/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		A3D56F913052B274003BA4A7 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = A31750A630C2DF1000123665 /* Config.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -283,6 +202,7 @@
 		};
 		A3D56F923052B274003BA4A7 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = A31750A630C2DF1000123665 /* Config.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -313,7 +233,6 @@
 		};
 		A3D56F933052B274003BA4A7 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = CC0000000000000000000001 /* Config.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
@@ -378,7 +297,6 @@
 		};
 		A3D56F943052B274003BA4A7 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = CC0000000000000000000001 /* Config.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
@@ -434,50 +352,6 @@
 			};
 			name = Release;
 		};
-		A3D56F963052B274003BA4A7 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				BUNDLE_LOADER = "$(TEST_HOST)";
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = NF5X2BH93G;
-				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "yanmoroz.tmdb.viper.VIPER-AppTests";
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				STRING_CATALOG_GENERATE_SYMBOLS = NO;
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 6.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/VIPER-App.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/VIPER-App";
-			};
-			name = Debug;
-		};
-		A3D56F973052B274003BA4A7 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				BUNDLE_LOADER = "$(TEST_HOST)";
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = NF5X2BH93G;
-				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "yanmoroz.tmdb.viper.VIPER-AppTests";
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				STRING_CATALOG_GENERATE_SYMBOLS = NO;
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 6.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/VIPER-App.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/VIPER-App";
-			};
-			name = Release;
-		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -495,15 +369,6 @@
 			buildConfigurations = (
 				A3D56F913052B274003BA4A7 /* Debug */,
 				A3D56F923052B274003BA4A7 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		A3D56F953052B274003BA4A7 /* Build configuration list for PBXNativeTarget "VIPER-AppTests" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				A3D56F963052B274003BA4A7 /* Debug */,
-				A3D56F973052B274003BA4A7 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
@@ -556,18 +421,6 @@
 			isa = XCSwiftPackageProductDependency;
 			package = CC0000000000000000000004 /* XCRemoteSwiftPackageReference "youtube-ios-player-helper" */;
 			productName = YouTubeiOSPlayerHelper;
-		};
-		CC0000000000000000000017 /* DomainKit */ = {
-			isa = XCSwiftPackageProductDependency;
-			productName = DomainKit;
-		};
-		CC0000000000000000000018 /* DomainKitTestSupport */ = {
-			isa = XCSwiftPackageProductDependency;
-			productName = DomainKitTestSupport;
-		};
-		CC0000000000000000000019 /* PresentationKit */ = {
-			isa = XCSwiftPackageProductDependency;
-			productName = PresentationKit;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

@@ -3,7 +3,7 @@ import Foundation
 /// Everything DataKit needs to reach TMDB.
 ///
 /// Supplied by the app rather than read from `Bundle.main`: the package is
-/// consumed by six -App targets and by `swift test`, where no host bundle exists.
+/// consumed by six -App targets, each holding its own token.
 public struct TMDBConfiguration: Sendable {
     public static let defaultBaseURL = URL(string: "https://api.themoviedb.org/3")!
     public static let defaultImageBaseURL = URL(string: "https://image.tmdb.org/t/p")!

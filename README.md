@@ -56,8 +56,7 @@ TMDB-Showcase.xcworkspace
 ├── SharedKit/                      (local Swift package)
 │   └── Sources/
 │       ├── DomainKit/              entities, use case and repository protocols, AppError
-│       ├── DataKit/                DTOs, TMDB client, repository implementations, error mapping, SwiftData cache
-│       └── DomainKitTestSupport/   domain fixtures and stubs for the -App test targets
+│       └── DataKit/                DTOs, TMDB client, repository implementations, error mapping, SwiftData cache
 ├── PresentationKit/                (local Swift package, iOS only)
 │   └── Sources/                    the cell, the grid, the toast, the formatting and the view state the UIKit apps share
 ├── MVC-App/
@@ -74,9 +73,9 @@ The boundaries between layers, binding on all six implementations, are written d
 
 ## Language
 
-Everything in this repository is in English: source, comments, README files, test
-names, and user-facing strings. The project started out mixing English code with
-Russian test names and UI copy; that is gone, and English is now the single rule.
+Everything in this repository is in English: source, comments, README files and
+user-facing strings. The project started out mixing English code with Russian UI
+copy; that is gone, and English is now the single rule.
 
 The app is deliberately not localised. There is one language and it is hard-coded,
 so `AppError.message`, screen titles and empty-state copy are plain literals rather
@@ -95,24 +94,21 @@ string catalogues for no gain on the thing this repository is actually comparing
 
 ## Current status
 
-`DomainKit` and `DataKit` are done for both features: entities, `AppError`, the protocols and their TMDB implementations, error classification, the image URL builder, a SwiftData cache for pages and details, a second store for the watchlist, plus fixtures and stubs for tests.
+`DomainKit` and `DataKit` are done for both features: entities, `AppError`, the protocols and their TMDB implementations, error classification, the image URL builder, a SwiftData cache for pages and details, and a second store for the watchlist.
 
 `MVC-App` has all four screens: a poster grid with pagination, error handling and pull-to-refresh, popular and trending feeds, search with debounce, a modal screen for the genre filter and sort order, and a details screen with its trailer. It reads through a SwiftData cache, so a warm launch shows films before the network answers and keeps working without one. The Watchlist tab is in too, on its own store.
 
 `MVP-App` now does the same four screens over the same `SharedKit`, so the two can be
 compared directly. Each screen is a presenter owning the state and a passive view
 obeying a protocol of commands, and the views themselves are shared through
-`PresentationKit` — a poster cell is not an architectural choice. What that buys shows
-up in the tests: MVP's presenter suites cover what MVC's controller suites cover while
-standing up no `UIView` at all.
+`PresentationKit` — a poster cell is not an architectural choice.
 
 `VIPER-App` does the same four screens once more, with each presenter split three ways:
 an interactor that owns the use cases and the request in flight, a presenter that owns
-what is shown, and a router that builds and presents whatever a screen opens. The tests
-make the price visible — the loading flag no longer carries its `Task`, and every module
-has up to three `weak` back-references that fail silently if forgotten — and one gain:
-with the interactor faked, the presenter suites run synchronously. Next: the remaining
-three architectures.
+what is shown, and a router that builds and presents whatever a screen opens. The price
+is that the loading flag no longer carries its `Task`, and every module has up to three
+`weak` back-references that fail silently if forgotten. Next: the remaining three
+architectures.
 
 ## Setting up
 

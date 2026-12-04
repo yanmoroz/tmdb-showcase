@@ -400,17 +400,10 @@ final class MoviesViewController: UIViewController {
             fetchGenres: fetchGenres,
             selection: filter
         ) { [weak self] filter in
-            self?.applyFilter(filter)
+            self?.filter = filter
         }
 
         present(UINavigationController(rootViewController: filterViewController), animated: true)
-    }
-
-    /// The filter screen's callback, named rather than inlined so it is reachable
-    /// without standing up a modal in a windowless test. Internal for that reason
-    /// alone — everything else about the filter stays private.
-    func applyFilter(_ filter: MoviesFilter) {
-        self.filter = filter
     }
 
     // MARK: - Details
