@@ -16,7 +16,7 @@ is in its code, not when it got there.
 | 3   | MVVM                              | ✅ done         | [MVVM-App/README.md](MVVM-App/README.md)   |
 | 4   | VIPER                             | ✅ done         | [VIPER-App/README.md](VIPER-App/README.md) |
 | 5   | VIP (Clean Swift)                 | ✅ done         | [VIP-App/README.md](VIP-App/README.md)     |
-| 6   | TCA (The Composable Architecture) | ⏳ not started  |                                        |
+| 6   | TCA (The Composable Architecture) | ✅ done         | [TCA-App/README.md](TCA-App/README.md)     |
 
 "Done" means all four screens: the movies grid, the filter sheet, the details
 screen and the Watchlist tab.
@@ -77,7 +77,7 @@ Each `-App` project departs from the Xcode template the same way. The app README
 - **No tests.** Neither the unit nor the UI test target from the template is kept: the repository demonstrates the architectures themselves, not how testable each one is.
 - **`Info.plist` is a real file** (`INFOPLIST_FILE`) alongside `GENERATE_INFOPLIST_FILE`. It holds only what build settings cannot express: `TMDBAccessToken`, the scene manifest and an empty `UILaunchScreen` dictionary. TCA-App has no scene manifest there: `INFOPLIST_KEY_UIApplicationSceneManifest_Generation` lets Xcode generate it for the SwiftUI lifecycle. Orientations and other `INFOPLIST_KEY_*` stay in build settings.
 - **Token path: `Config.xcconfig` → `Info.plist` → `AppConfig.swift`.** `Config.xcconfig` sits in the repository root and is each project's base configuration (`../Config.xcconfig`). `AppConfig` is the only place that touches `Bundle.main`; a missing or placeholder token aborts the app at launch.
-- **`import DataKit` appears only in `SceneDelegate`, `CompositionRoot` and `AppConfig`.** `SceneDelegate` opens the stores and builds the repositories; screens take use cases. In TCA-App the `App` struct, `TCAApp`, does the scene delegate's part.
+- **`import DataKit` appears only in `SceneDelegate`, `CompositionRoot` and `AppConfig`.** `SceneDelegate` opens the stores and builds the repositories; screens take use cases. In TCA-App, `CompositionRoot` opens the stores and builds the live value of every dependency; features read use cases through `@Dependency`.
 - **Build settings:** `IPHONEOS_DEPLOYMENT_TARGET = 17.0` on the project, `SWIFT_VERSION = 6.0`, `SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor` with `SWIFT_APPROACHABLE_CONCURRENCY`. Presentation is main-actor isolated by default; leaving that actor is written out as `nonisolated`. The packages build with their own flags.
 - **Bundle ID** `yanmoroz.tmdb.<architecture>` (`mvc`, `mvp`, `mvvm`, `viper`, `vip`, `tca`), iPhone + iPad.
 - **Packages linked by the app target:** `DomainKit`, `DataKit`, `PresentationKit`, `Nuke`, `NukeUI`, `YouTubeiOSPlayerHelper`, and in TCA-App also `ComposableArchitecture`. `SharedKit` and `PresentationKit` are attached to the workspace, so a project opened on its own will not resolve them.

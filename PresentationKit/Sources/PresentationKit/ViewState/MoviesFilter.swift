@@ -5,11 +5,11 @@ import DomainKit
 /// Kept apart from `MoviesQuery` so a filter survives a search: the domain
 /// forbids combining the two, but the choice itself should not be forgotten
 /// just because someone typed in the search field.
-public struct MoviesFilter: Equatable {
+public struct MoviesFilter: Equatable, Sendable {
     /// Which feed is being browsed. A value here rather than a separate input on
     /// the controller: the screen derives its query from the search text and this
     /// one filter, and a third input would need precedence rules between them.
-    public enum Source: Equatable, CaseIterable {
+    public enum Source: Equatable, CaseIterable, Sendable {
         case catalogue
         case trending
 

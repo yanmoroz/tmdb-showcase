@@ -5,7 +5,7 @@ import DataKit
 ///
 /// Lives in the app rather than in DataKit: the token is in the app's bundle,
 /// not the package's.
-enum AppConfig {
+nonisolated enum AppConfig {
     static let tmdb = TMDBConfiguration(accessToken: accessToken)
 
     private static var accessToken: String {

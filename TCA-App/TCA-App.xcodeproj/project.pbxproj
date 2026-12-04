@@ -7,18 +7,19 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		C4C713F59D51308180184AD4 /* DomainKit in Frameworks */ = {isa = PBXBuildFile; productRef = 90413394F9EDCD78A841BBD0 /* DomainKit */; };
+		098ABDF4C32980E352541FD4 /* ComposableArchitecture in Frameworks */ = {isa = PBXBuildFile; productRef = B874E5618F1212C837771F9E /* ComposableArchitecture */; };
 		5E865AA02245C078A8FB9463 /* DataKit in Frameworks */ = {isa = PBXBuildFile; productRef = 76F61B9A49F912CFA69FCA47 /* DataKit */; };
-		92459CDD9CBE87D6A9D9504F /* Nuke in Frameworks */ = {isa = PBXBuildFile; productRef = C0B2D93655D3611A075C9337 /* Nuke */; };
 		6B2D6A67F28599C966863AB5 /* YouTubeiOSPlayerHelper in Frameworks */ = {isa = PBXBuildFile; productRef = 22558582C55A87FC14311C61 /* YouTubeiOSPlayerHelper */; };
 		80A4590C906418D1B039F45B /* PresentationKit in Frameworks */ = {isa = PBXBuildFile; productRef = 00B3EE72D18408359434A9C1 /* PresentationKit */; };
+		92459CDD9CBE87D6A9D9504F /* Nuke in Frameworks */ = {isa = PBXBuildFile; productRef = C0B2D93655D3611A075C9337 /* Nuke */; };
+		C4C713F59D51308180184AD4 /* DomainKit in Frameworks */ = {isa = PBXBuildFile; productRef = 90413394F9EDCD78A841BBD0 /* DomainKit */; };
 		DEF1021E3175951EF1DB1E9A /* NukeUI in Frameworks */ = {isa = PBXBuildFile; productRef = A764B733564427A55E7AD568 /* NukeUI */; };
-		098ABDF4C32980E352541FD4 /* ComposableArchitecture in Frameworks */ = {isa = PBXBuildFile; productRef = B874E5618F1212C837771F9E /* ComposableArchitecture */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		AB7283CB4250C3FD43F113A5 /* TCA-App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "TCA-App.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		696AB23C478E821F269EE5BB /* Config.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config.xcconfig; sourceTree = "<group>"; };
+		AB7283CB4250C3FD43F113A5 /* TCA-App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "TCA-App.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		A3D1F00F30C3000000ABCDEF /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -60,21 +61,22 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		9609ED4E25E0EA2F3CBA1EA9 = {
-			isa = PBXGroup;
-			children = (
-				696AB23C478E821F269EE5BB /* Config.xcconfig */,
-				B38E07FF2427F05DE67A3E8D /* TCA-App */,
-				883FF0974346270A028F92AC /* Products */,
-			);
-			sourceTree = "<group>";
-		};
 		883FF0974346270A028F92AC /* Products */ = {
 			isa = PBXGroup;
 			children = (
 				AB7283CB4250C3FD43F113A5 /* TCA-App.app */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		9609ED4E25E0EA2F3CBA1EA9 = {
+			isa = PBXGroup;
+			children = (
+				696AB23C478E821F269EE5BB /* Config.xcconfig */,
+				B38E07FF2427F05DE67A3E8D /* TCA-App */,
+				883FF0974346270A028F92AC /* Products */,
+				A3D1F00F30C3000000ABCDEF /* README.md */,
+			);
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -235,6 +237,63 @@
 			};
 			name = Debug;
 		};
+		AA44B39C22F348D5883A753A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = NF5X2BH93G;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
 		AD7B70018041E01FD3ACD73D /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -299,63 +358,6 @@
 			};
 			name = Debug;
 		};
-		AA44B39C22F348D5883A753A /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ALWAYS_SEARCH_USER_PATHS = NO;
-				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
-				CLANG_ANALYZER_NONNULL = YES;
-				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
-				CLANG_ENABLE_MODULES = YES;
-				CLANG_ENABLE_OBJC_ARC = YES;
-				CLANG_ENABLE_OBJC_WEAK = YES;
-				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
-				CLANG_WARN_BOOL_CONVERSION = YES;
-				CLANG_WARN_COMMA = YES;
-				CLANG_WARN_CONSTANT_CONVERSION = YES;
-				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
-				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
-				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
-				CLANG_WARN_EMPTY_BODY = YES;
-				CLANG_WARN_ENUM_CONVERSION = YES;
-				CLANG_WARN_INFINITE_RECURSION = YES;
-				CLANG_WARN_INT_CONVERSION = YES;
-				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
-				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
-				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
-				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
-				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
-				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
-				CLANG_WARN_STRICT_PROTOTYPES = YES;
-				CLANG_WARN_SUSPICIOUS_MOVE = YES;
-				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
-				CLANG_WARN_UNREACHABLE_CODE = YES;
-				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				COPY_PHASE_STRIP = NO;
-				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				DEVELOPMENT_TEAM = NF5X2BH93G;
-				ENABLE_NS_ASSERTIONS = NO;
-				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu17;
-				GCC_NO_COMMON_BLOCKS = YES;
-				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
-				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
-				GCC_WARN_UNDECLARED_SELECTOR = YES;
-				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
-				GCC_WARN_UNUSED_FUNCTION = YES;
-				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MTL_ENABLE_DEBUG_INFO = NO;
-				MTL_FAST_MATH = YES;
-				SDKROOT = iphoneos;
-				SWIFT_COMPILATION_MODE = wholemodule;
-				VALIDATE_PRODUCT = YES;
-			};
-			name = Release;
-		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -380,14 +382,6 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		A504C0EA80A93E75D6D4A8A3 /* XCRemoteSwiftPackageReference "Nuke" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/kean/Nuke.git";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 13.2.0;
-			};
-		};
 		8FD6DA383D08B6AE1A611E59 /* XCRemoteSwiftPackageReference "youtube-ios-player-helper" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/youtube/youtube-ios-player-helper";
@@ -404,40 +398,48 @@
 				minimumVersion = 1.26.2;
 			};
 		};
+		A504C0EA80A93E75D6D4A8A3 /* XCRemoteSwiftPackageReference "Nuke" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/kean/Nuke.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 13.2.0;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		A764B733564427A55E7AD568 /* NukeUI */ = {
+		00B3EE72D18408359434A9C1 /* PresentationKit */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = A504C0EA80A93E75D6D4A8A3 /* XCRemoteSwiftPackageReference "Nuke" */;
-			productName = NukeUI;
-		};
-		90413394F9EDCD78A841BBD0 /* DomainKit */ = {
-			isa = XCSwiftPackageProductDependency;
-			productName = DomainKit;
+			productName = PresentationKit;
 		};
 		22558582C55A87FC14311C61 /* YouTubeiOSPlayerHelper */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 8FD6DA383D08B6AE1A611E59 /* XCRemoteSwiftPackageReference "youtube-ios-player-helper" */;
 			productName = YouTubeiOSPlayerHelper;
 		};
-		C0B2D93655D3611A075C9337 /* Nuke */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = A504C0EA80A93E75D6D4A8A3 /* XCRemoteSwiftPackageReference "Nuke" */;
-			productName = Nuke;
-		};
-		00B3EE72D18408359434A9C1 /* PresentationKit */ = {
-			isa = XCSwiftPackageProductDependency;
-			productName = PresentationKit;
-		};
 		76F61B9A49F912CFA69FCA47 /* DataKit */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = DataKit;
+		};
+		90413394F9EDCD78A841BBD0 /* DomainKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = DomainKit;
+		};
+		A764B733564427A55E7AD568 /* NukeUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A504C0EA80A93E75D6D4A8A3 /* XCRemoteSwiftPackageReference "Nuke" */;
+			productName = NukeUI;
 		};
 		B874E5618F1212C837771F9E /* ComposableArchitecture */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = A0FA2A93BC392C85546CE853 /* XCRemoteSwiftPackageReference "swift-composable-architecture" */;
 			productName = ComposableArchitecture;
+		};
+		C0B2D93655D3611A075C9337 /* Nuke */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A504C0EA80A93E75D6D4A8A3 /* XCRemoteSwiftPackageReference "Nuke" */;
+			productName = Nuke;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

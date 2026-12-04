@@ -6,7 +6,7 @@ Operational notes for AI agents. The design rationale lives in the READMEs; this
 
 - One app (a TMDB movie catalogue) implemented once per UI architecture. Only presentation differs.
 - `SharedKit/` — `DomainKit` + `DataKit`. Binding rules: [SharedKit/README.md#layer-boundaries](SharedKit/README.md#layer-boundaries)
-- `PresentationKit/` — UIKit views, formatting and view state shared by the UIKit apps; TCA-App (SwiftUI) uses only the non-view part: [PresentationKit/README.md](PresentationKit/README.md)
+- `PresentationKit/` — UIKit views, formatting and view state shared by the UIKit apps; TCA-App (SwiftUI) uses its formatting, view state and SwiftUI views: [PresentationKit/README.md](PresentationKit/README.md)
 - `MVC-App/`, `MVP-App/`, `MVVM-App/`, `VIPER-App/`, `VIP-App/`, `TCA-App/` — one Xcode project each, with its own README. Which architectures exist is tracked only in the table in [README.md](README.md#architectures).
 - Product behaviour and project conventions shared by every app: [README.md](README.md#behaviour-every-implementation-shares)
 
@@ -31,7 +31,7 @@ The repository deliberately has no tests: it demonstrates the architectures them
 
 - Domain and data import only `Foundation`; no Combine.
 - Repositories throw typed `throws(AppError)`; only DataKit classifies errors. Network failures become `AppError` only in `TMDBAPIClient`; the watchlist store turns its own failures into `.storage`.
-- `import DataKit` only in `SceneDelegate`, `CompositionRoot` and `AppConfig` (in TCA-App, `TCAApp` instead of `SceneDelegate`); screens take use case protocols.
+- `import DataKit` only in `SceneDelegate`, `CompositionRoot` and `AppConfig` (in TCA-App, only the last two: there is no `SceneDelegate`); screens take use case protocols.
 - `Bundle.main` is touched only in `AppConfig.swift`.
 - Blank search is rejected through `SearchText`; `MoviesQuery` makes search + filter unrepresentable. Do not re-validate by hand.
 - The watchlist mark is overlaid through `Set<Movie.ID>`; it never becomes a field on `Movie`.
