@@ -1,6 +1,6 @@
 # PresentationKit
 
-A local Swift package of UIKit views, formatting and view state shared by the UIKit implementations (MVC, MVP, VIPER, and later MVVM and VIP). The SwiftUI TCA app will not use it.
+A local Swift package of UIKit views, formatting and view state shared by the UIKit implementations (MVC, MVP, MVVM, VIPER, and later VIP). The SwiftUI TCA app will not use it.
 
 iOS 17+, Swift 6 language mode. Depends on `DomainKit` and `NukeUI`. `Package.swift` declares macOS 14 only because SwiftPM checks that floor against its dependencies; the sources are UIKit and do not build for macOS, so build the package through an app scheme or an iOS destination, not `swift build`.
 

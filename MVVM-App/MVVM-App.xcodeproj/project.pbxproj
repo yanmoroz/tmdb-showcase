@@ -18,6 +18,7 @@
 /* Begin PBXFileReference section */
 		8A3CAB677C8D8226A219DF5C /* Config.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config.xcconfig; sourceTree = "<group>"; };
 		B25165B71AB0EA9E661C5468 /* MVVM-App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "MVVM-App.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		A3D1F00D30C3000000ABCDEF /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -72,6 +73,7 @@
 				8A3CAB677C8D8226A219DF5C /* Config.xcconfig */,
 				E7942F13B19C61BF490C1F3D /* MVVM-App */,
 				39C57D2562C898C139357F8C /* Products */,
+				A3D1F00D30C3000000ABCDEF /* README.md */,
 			);
 			sourceTree = "<group>";
 		};

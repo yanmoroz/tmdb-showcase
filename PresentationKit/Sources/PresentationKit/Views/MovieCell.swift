@@ -4,7 +4,7 @@ import NukeUI
 public final class MovieCell: UICollectionViewCell {
     public static let reuseIdentifier = "MovieCell"
 
-    public struct Model {
+    public struct Model: Equatable {
         public let posterURL: URL?
         public let title: String
         public let year: String?
